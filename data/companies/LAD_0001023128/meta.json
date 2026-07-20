@@ -1,0 +1,22 @@
+{
+  "company": "LITHIA MOTORS INC",
+  "ticker": "LAD",
+  "cik": 1023128,
+  "folder": "E:\\claude-workspace\\stock-macro-analysis\\stock-macro-analysis-python\\data\\companies\\LAD_0001023128",
+  "sic": "5500",
+  "sic_description": "Retail-Auto Dealers & Gasoline Stations",
+  "fiscal_year_end": "1231",
+  "companyfacts_bytes": 5139736,
+  "submissions_bytes": 260519,
+  "filings_downloaded": 0,
+  "filings_skipped": 82,
+  "bytes_downloaded": 0,
+  "forms": {
+    "8-K": 60,
+    "10-Q": 16,
+    "10-K": 6
+  },
+  "earliest_filing": "2021-02-03",
+  "latest_filing": "2026-05-01",
+  "fetched_at": "2026-07-18T17:54:38+00:00"
+}

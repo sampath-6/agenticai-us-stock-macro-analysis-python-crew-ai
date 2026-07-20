@@ -1,0 +1,21 @@
+{
+  "company": "PENSKE AUTOMOTIVE GROUP, INC.",
+  "ticker": "PAG",
+  "cik": 1019849,
+  "folder": "E:\\claude-workspace\\stock-macro-analysis\\stock-macro-analysis-python\\data\\companies\\PAG_0001019849",
+  "sic": "5500",
+  "sic_description": "Retail-Auto Dealers & Gasoline Stations",
+  "fiscal_year_end": "1231",
+  "companyfacts_bytes": 5792388,
+  "submissions_bytes": 257520,
+  "filings_downloaded": 0,
+  "filings_skipped": 22,
+  "bytes_downloaded": 0,
+  "forms": {
+    "10-Q": 16,
+    "10-K": 6
+  },
+  "earliest_filing": "2021-02-19",
+  "latest_filing": "2026-04-30",
+  "fetched_at": "2026-07-19T13:28:38+00:00"
+}

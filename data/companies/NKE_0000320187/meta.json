@@ -1,0 +1,21 @@
+{
+  "company": "NIKE, Inc.",
+  "ticker": "NKE",
+  "cik": 320187,
+  "folder": "E:\\claude-workspace\\stock-macro-analysis\\stock-macro-analysis-python\\data\\companies\\NKE_0000320187",
+  "sic": "3021",
+  "sic_description": "Rubber & Plastics Footwear",
+  "fiscal_year_end": "0531",
+  "companyfacts_bytes": 4976031,
+  "submissions_bytes": 256201,
+  "filings_downloaded": 23,
+  "filings_skipped": 0,
+  "bytes_downloaded": 55360374,
+  "forms": {
+    "10-K": 6,
+    "10-Q": 17
+  },
+  "earliest_filing": "2021-01-05",
+  "latest_filing": "2026-07-15",
+  "fetched_at": "2026-07-18T17:39:43+00:00"
+}

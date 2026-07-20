@@ -1,0 +1,70 @@
+{
+  "project": {
+    "name": "stock-macro-analysis (working name; actually fundamental analysis)",
+    "path": "E:/claude-workspace/stock-macro-analysis",
+    "goal": "Single-user app that pulls 5 years of a US company's SEC filings, computes ratios and a DCF deterministically, and lets the user learn by chatting with CrewAI agents that explain - but never produce - the numbers.",
+    "design_doc": "DESIGN.md (full rationale, verified EDGAR hazards, build order)"
+  },
+  "architecture": {
+    "core_rule": "Agents interpret, deterministic tools compute. An agent must never produce a number; every figure carries provenance (concept, form, filed date).",
+    "pattern": "CrewAI Flow (deterministic spine) -> hierarchical Crews (judgment layer). Flow: @start ingest -> @router classify (numeric|narrative|hybrid) -> crew branches -> and_() join -> synthesize.",
+    "llm_provider": "CrewAI 1.15.3 native Anthropic provider (requires crewai[anthropic] extra). Models pinned explicitly because CrewAI's default anthropic model is retired: anthropic/claude-opus-4-8 (analysts), anthropic/claude-haiku-4-5 (router).",
+    "stub_mode": "LLM_STUB=1 in .env swaps in StubLLM (llm_stub.py) - full pipeline incl. routing, delegation, guardrails runs offline with canned answers. Currently ON; ANTHROPIC_API_KEY empty until Sam adds it.",
+    "stores": "companyfacts.json + SQLite app.db (numbers/app state), Chroma PersistentClient (filing narrative only), all embedded in-process - no servers."
+  },
+  "folders": {
+    "backend": "stock-macro-analysis-python/ - Python 3.12 venv (CrewAI needs <3.14; Sam's default 3.14.6 is incompatible)",
+    "frontend": "stock-macro-analysis-ui-angular/ - Angular 22 standalone components + signals",
+    "company_data": "stock-macro-analysis-python/data/companies/<TICKER>_<CIK>/ - companyfacts.json, submissions.json, filings/10-K|10-Q/, meta.json",
+    "test_company": "PAG_0001019849 (Penske Automotive Group - Sam confirmed PAG after Penske Truck Leasing turned out private/unlisted)"
+  },
+  "agents_and_flow": {
+    "flow": "AnalysisFlow (agents/flow.py): ensure_data (download+embed, plain Python) -> classify (Haiku, keyword fallback) -> narrative->research crew | numeric->analyst crew | hybrid->both + and_() join + synthesis. Emits progress events for SSE.",
+    "research_crew": "Research Director (supervisor, no tools) -> Filing Librarian (resolve/download/embed tools), Filing Researcher (search_filings RAG tool).",
+    "analyst_crew": "Chief Financial Analyst (supervisor, no tools - rewrites each query into precise briefs) -> Ratio Analyst (get_ratios, get_fact_series), DCF Analyst (get_dcf only; explores assumptions by re-calling the tool), Macro Analyst (search_filings; honestly limited to filing text - no external econ data source exists).",
+    "guardrail": "_cited task guardrail rejects answers with no filing citation; agent retries with feedback.",
+    "communication_features_used": "Process.hierarchical + manager_agent, allow_delegation (ask-coworker), Task(context=[...]), crew-to-crew via Flow state, per-agent LLMs."
+  },
+  "engines": {
+    "ratios": "analysis/ratios.py - pure functions over annual XBRL facts. 5 categories (liquidity, leverage, efficiency, profitability, capital_allocation). Balance-sheet items averaged (instant vs duration types). Missing inputs -> 'not disclosed (missing: X)' - never guessed. Per-year operands exposed (num/den/op) for UI drill-down; deterministic per-category summary lines; reportable_segments count (the only segment signal companyfacts has).",
+    "dcf": "analysis/dcf.py - deterministic. Sensitivity grid (WACC 8-12% x growth 1.5-3.5%) is the PRIMARY output; single number = false precision. Assumptions derived from history (CAGR capped 15%, median FCF margin) and disclosed; WACC labeled an assumption (EDGAR can't supply beta/ERP). Bear/Base/Bull scenarios flex growth +/-3pp and margin +/-15% rel. Refuses to emit a grid when FCF margin <= 0. PAG central case ~ $169/share, grid $115-$294.",
+    "line_items": "tools/facts_tools.py LINE_ITEMS is the SINGLE source of truth for concept fallback chains - a shared-dict-mutation bug (ratios.py extending it at import) was fixed by consolidating there."
+  },
+  "api": {
+    "framework": "FastAPI bound to 127.0.0.1:8000; CORS locked to http://localhost:4200",
+    "auth": "Email-only JWT (HS256, 480-min TTL). One configured email (AUTH_EMAIL in .env); any other sub -> 401; wrong email and malformed login return identical 401s. Password hook ready (argon2 installed, AUTH_PASSWORD_HASH empty) - email-only is identification, not authentication, accepted for localhost.",
+    "sessions": "SQLite data/app.db. Sessions typed kind=ratios|dcf, bound to one company at creation, open with a PREEMPTIVE deterministic briefing (text + JSON payload) computed before the first message.",
+    "chat": "POST /sessions/{id}/messages -> 202 {job_id}; JobManager (api/jobs.py) runs the Flow on a daemon thread; GET /jobs/{id}/stream is SSE phase events (started->ingest->route->...->done), GET /jobs/{id} poll fallback. Final message persisted even if the stream drops."
+  },
+  "frontend": {
+    "screens": "Login (email -> JWT, guard + interceptor, 401 auto-logout) -> Chat (sessions sidebar with kind selector, chat panel).",
+    "briefing_rendering": "Structured JSON payloads rendered by components; text fallback for old sessions. Ratios: year-columned tables (FY columns, formula under name, trend sparkline, latest-year highlight, expandable per-year operand math, category summary lines, segment note). DCF: stat tiles (hero per-share) + sequential-blue heatmap (central cell ring) + scenarios + assumptions dl.",
+    "sse_consumption": "fetch + ReadableStream (not EventSource) so the JWT travels in the Authorization header, never the URL.",
+    "dataviz_method": "Single-hue sequential ramp for magnitude, no legend on single-series sparklines, deltas in neutral ink (direction-goodness varies per ratio), light/dark via tokens."
+  },
+  "security": {
+    "posture": "Localhost-only by design. Biggest control: bind 127.0.0.1. Crown jewel: ANTHROPIC_API_KEY (.env, gitignored before it existed), not the public SEC data.",
+    "rules": "No LLM-generated SQL ever (parameterized queries only); no agent has raw DB access or a calculator; DDoS explicitly out of scope (not solvable in app code, moot on loopback); JWT secret generated in-place, never printed to chat."
+  },
+  "resolved_edge_cases": [
+    "Concept drift: no XBRL tag spans history (Apple revenue = 3 tags); ordered fallback chains per line item.",
+    "fy/fp trap: those fields describe the FILING not the fact - a 10-K's quarterly values all carry fp='FY'; annual facts selected by period length 330-380 days; fiscal-year labels derived from period end date.",
+    "Restatements: same period in up to 3 filings; dedupe on (start,end) keeping latest filed.",
+    "No segment axis in companyfacts: consolidated-only; Sam chose UI grouping over raw XBRL instance parsing; UI shows a segment note instead of pretending.",
+    "Order book/backlog often not tagged at all: try tag -> RAG -> explicitly 'not disclosed'.",
+    "Inline-XBRL filings extract as one giant paragraph: chunker slices oversized paragraphs instead of dropping them (bug found: 5 of 6 10-Ks embedded as zero chunks).",
+    "EDGAR requires User-Agent with contact email (verified 403 without); <=10 req/s token bucket.",
+    "CrewAI: BaseLLM subclasses need model at construction; guardrail return annotation must be unannotated or typing.Tuple; default anthropic model retired.",
+    "Windows cp1252 console crashes on filing text; stdout reconfigured to UTF-8."
+  ],
+  "rejected_by_sam": [
+    "EDGAR frames peer-percentile comparison ('too technical') - ratios stay context-free; frame_fact would be a separate table, addable later without migration.",
+    "17-year history ('dont do the functionality of 17 years of 10ks') - 5-year window enforced, out-of-window files deleted.",
+    "Live LLM testing for now ('create the stubbings, let me do it later') - stub mode built instead."
+  ],
+  "implementation_status": {
+    "done_and_verified": "EDGAR ingestion, Chroma RAG (782 PAG chunks), ratio + DCF engines, both crews + flow (stub mode end-to-end), FastAPI auth/sessions/chat with async SSE, Angular UI with visual briefings - all exercised against real PAG data and/or in the browser.",
+    "waiting_on_sam": "ANTHROPIC_API_KEY in .env + LLM_STUB=0 for the first live agent run (narrative question = cheapest first test).",
+    "known_next_steps": "Real password auth; risk-factor YoY diff (the RAG differentiator from DESIGN); FRED integration if the macro agent should get real economic series; DuckDB migration of the fact store (currently reads companyfacts.json directly)."
+  }
+}

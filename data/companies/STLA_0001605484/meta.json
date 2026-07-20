@@ -1,0 +1,18 @@
+{
+  "company": "Stellantis N.V.",
+  "ticker": "STLA",
+  "cik": 1605484,
+  "folder": "E:\\claude-workspace\\stock-macro-analysis\\stock-macro-analysis-python\\data\\companies\\STLA_0001605484",
+  "sic": "3711",
+  "sic_description": "Motor Vehicles & Passenger Car Bodies",
+  "fiscal_year_end": "1231",
+  "companyfacts_bytes": 1755298,
+  "submissions_bytes": 179435,
+  "filings_downloaded": 0,
+  "filings_skipped": 0,
+  "bytes_downloaded": 0,
+  "forms": {},
+  "earliest_filing": "",
+  "latest_filing": "",
+  "fetched_at": "2026-07-18T17:46:10+00:00"
+}

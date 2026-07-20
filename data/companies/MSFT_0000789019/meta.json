@@ -1,0 +1,21 @@
+{
+  "company": "MICROSOFT CORP",
+  "ticker": "MSFT",
+  "cik": 789019,
+  "folder": "E:\\claude-workspace\\stock-macro-analysis\\stock-macro-analysis-python\\data\\companies\\MSFT_0000789019",
+  "sic": "7372",
+  "sic_description": "Services-Prepackaged Software",
+  "fiscal_year_end": "0630",
+  "companyfacts_bytes": 7902732,
+  "submissions_bytes": 281339,
+  "filings_downloaded": 22,
+  "filings_skipped": 0,
+  "bytes_downloaded": 134994801,
+  "forms": {
+    "10-Q": 17,
+    "10-K": 5
+  },
+  "earliest_filing": "2021-01-26",
+  "latest_filing": "2026-04-29",
+  "fetched_at": "2026-07-18T17:38:51+00:00"
+}

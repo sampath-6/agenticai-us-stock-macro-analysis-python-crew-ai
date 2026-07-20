@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StockMacroAnalysisUiAngular</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* src/styles.css */
+:root {
+  --bg: #f1f8f3;
+  --panel: #ffffff;
+  --border: #d3e6d8;
+  --hover: #e6f3ea;
+  --muted: #5c6b60;
+  --text: #14281c;
+  --accent: #16a34a;
+  --accent-soft: #d7f0de;
+  --danger: #dc2626;
+  --series-1: #16a34a;
+  --viz-grid: #dde9e0;
+  --seq-100: #dcf5e3;
+  --seq-200: #b3e6c2;
+  --seq-300: #86d3a0;
+  --seq-400: #57bd7e;
+  --seq-500: #2fa460;
+  --seq-600: #1c8149;
+  --seq-700: #0f5c33;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+input,
+textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+}
+button.ghost:hover {
+  color: var(--text);
+}
+button.ghost.danger:hover {
+  color: var(--danger);
+}
+
+/* angular:styles/global:styles */
+/*# sourceMappingURL=styles.css.map */
+
+
+.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100dvh; height: 100dvh; background: var(--bg); }
+aside { position: fixed; inset: 0 auto 0 0; z-index: 1; width: 280px; border-right: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; padding: 0.75rem; gap: 0.75rem; overflow-y: auto; }
+.side-head { display: flex; justify-content: space-between; align-items: center; }
+.new-session { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.new-session input { flex: 1 1 100%; min-width: 0; }
+aside nav { display: flex; flex-direction: column; gap: 0.4rem; }
+.session-row { display: flex; align-items: center; border-radius: 8px; border: 1px solid transparent; }
+.session-row:hover { background: var(--hover); }
+.session-row.active { border-color: var(--accent); background: var(--hover); }
+.session { flex: 1; min-width: 0; padding: 0.55rem 0 0.55rem 0.7rem; background: transparent; color: var(--text); text-align: left; }
+.session:hover { background: transparent; }
+.session-title { display: block; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-meta { display: block; color: var(--muted); font-size: 0.75rem; }
+.session-remove { flex: 0 0 auto; margin-right: 0.15rem; }
+.doc-links { margin-top: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+.arch-link { display: flex; align-items: center; gap: 0.45rem; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.85rem; text-align: left; }
+.arch-link:hover { background: var(--hover); color: var(--text); }
+.arch-link.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.arch-icon { color: var(--accent); font-size: 0.9rem; }
+main { grid-column: 2; display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
+
+@charset "utf-8";
+
+
+
+.doc-tab { display: flex; flex-direction: column; height: 100%; min-height: 0px; }
+
+
+
+.tabbar { display: flex; gap: 0.15rem; flex: 0 0 auto; padding: 0.5rem 0.75rem 0px; border-bottom: 1px solid var(--border); background: var(--panel); overflow-x: auto; }
+
+
+
+.tabbtn { background: transparent; color: var(--muted); border-width: 1px 1px medium; border-style: solid solid none; border-color: transparent transparent currentcolor; border-image: none; border-radius: 8px 8px 0px 0px; padding: 0.5rem 0.85rem; font-size: 0.82rem; white-space: nowrap; margin-bottom: -1px; }
+
+
+
+.tabbtn:hover { color: var(--text); background: var(--hover); }
+
+
+
+.tabbtn.active { color: var(--accent); font-weight: 600; border-top-color: ; border-right-color: ; border-left-color: ; border-bottom-color: var(--bg); background: var(--bg); }
+
+
+
+.panel { flex: 1 1 auto; min-height: 0px; overflow-y: auto; }
+
+
+
+.doc { max-width: 900px; margin: 0px auto; padding: 1.5rem 1.75rem 3rem; color: var(--text); }
+
+
+
+.doc-head h1 { font-size: 1.4rem; margin: 0px 0px 0.4rem; }
+
+
+
+.sub { color: var(--muted); line-height: 1.6; margin: 0px 0px 0.5rem; font-size: 0.92rem; }
+
+
+
+.sub strong { color: var(--text); }
+
+
+
+section { margin: 1.6rem 0px; }
+
+
+
+h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0px 0px 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+
+
+
+p { line-height: 1.6; font-size: 0.9rem; margin: 0px 0px 0.75rem; }
+
+
+
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; background: var(--hover); padding: 0.05rem 0.35rem; border-radius: 5px; }
+
+
+
+.callout { border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-left-color: ; border-left-style: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-left-width: 4px; border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.75rem 0px; font-size: 0.86rem; line-height: 1.55; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+
+
+.callout.accent { border-left-color: var(--accent); }
+
+
+
+.callout.amber { border-left-color: rgb(217, 130, 43); background: color-mix(in srgb, rgb(217, 130, 43) 7%, transparent); }
+
+
+
+.callout-title { font-weight: 600; margin-bottom: 0.2rem; }
+
+
+
+.diagram { border: 1px solid var(--border); border-radius: 10px; background: var(--panel); padding: 0.75rem; overflow-x: auto; }
+
+
+
+.diagram svg { width: 100%; min-width: 640px; height: auto; }
+
+
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.5rem; }
+
+
+
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+
+
+
+thead th { background: var(--accent-soft); color: var(--text); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; font-weight: 600; padding: 0.45rem 0.7rem; }
+
+
+
+tbody td { padding: 0.5rem 0.7rem; font-size: 0.82rem; vertical-align: top; }
+
+
+
+tbody tr + tr td { border-top: 1px solid var(--border); }
+
+
+
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; white-space: nowrap; }
+
+
+
+.accent-t { color: var(--accent); }
+
+
+
+.muted { color: var(--muted); }
+
+
+
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.03rem 0.5rem; white-space: nowrap; }
+
+
+
+.badge.subtle { color: var(--muted); border-color: var(--border); }
+
+
+
+.fine { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+
+
+.steps { margin: 0px; padding-left: 1.2rem; }
+
+
+
+.steps li { font-size: 0.86rem; line-height: 1.6; margin-bottom: 0.4rem; }
+
+
+
+.steps .k { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: var(--accent); }
+
+
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; }
+
+
+
+.cards.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+
+
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+
+
+
+.card-h { color: var(--text); font-weight: 600; margin-bottom: 0.25rem; font-size: 0.86rem; }
+
+
+
+.card ul { margin: 0.35rem 0px 0px; padding-left: 1.1rem; }
+
+
+
+.card li { margin-bottom: 0.35rem; }
+
+
+
+.codeblock { margin: 1rem 0px; }
+
+
+
+.cb-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+
+
+.tag { display: inline-block; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.05rem 0.4rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
+
+
+
+.tag.tin { color: var(--accent); border: 1px solid var(--accent); background: var(--accent-soft); }
+
+
+
+.tag.thow { color: var(--muted); border: 1px solid var(--border); }
+
+
+
+.cb-explain { font-size: 0.84rem; line-height: 1.55; color: var(--muted); margin: 0px 0px 0.4rem; }
+
+
+
+.cb-caption { font-family: ui-monospace, Consolas, monospace; font-size: 0.7rem; color: var(--accent); background: var(--accent-soft); border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; border-radius: 8px 8px 0px 0px; padding: 0.3rem 0.7rem; display: inline-block; }
+
+
+
+pre.code { margin: 0px; overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 0px 8px 8px; padding: 0.75rem 0.9rem; }
+
+
+
+pre.code code { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 0.78rem; line-height: 1.55; color: var(--text); white-space: pre; background: none; padding: 0px; }
+
+
+
+.refresh { background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.78rem; margin-bottom: 0.75rem; }
+
+
+
+.trace-card { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 0.85rem; margin-bottom: 0.9rem; background: var(--panel); }
+
+
+
+.trace-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
+
+
+
+.trace-ticker { font-weight: 700; color: var(--accent); }
+
+
+
+.trace-q { color: var(--text); font-style: italic; }
+
+
+
+.trace-time { font-size: 0.72rem; margin-left: auto; }
+
+
+
+table.trace-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+
+
+
+table.trace-table thead th { background: var(--accent-soft); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 0.35rem 0.6rem; font-weight: 600; }
+
+
+
+table.trace-table tbody td { padding: 0.35rem 0.6rem; font-size: 0.78rem; vertical-align: top; }
+
+
+
+table.trace-table tbody tr + tr td { border-top: 1px solid var(--border); }
+
+
+
+table.trace-table .detail { max-width: 340px; overflow-wrap: anywhere; }
+
+
+
+table.trace-table .time { white-space: nowrap; font-size: 0.72rem; }
+
+
+
+.kind-badge { display: inline-block; font-size: 0.66rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 999px; white-space: nowrap; }
+
+
+
+.kind-badge.k-agent_started, .kind-badge.k-agent_completed { color: var(--accent); border: 1px solid var(--accent); background: var(--accent-soft); }
+
+
+
+.kind-badge.k-task_started, .kind-badge.k-task_completed { color: var(--muted); border: 1px solid var(--border); }
+
+
+
+.kind-badge.k-tool_started, .kind-badge.k-tool_finished { color: var(--series-1); border: 1px solid var(--series-1); background: color-mix(in srgb, var(--series-1) 10%, transparent); }
+
+
+
+.flow-h { margin: 0.9rem 0px 0.4rem; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+
+
+
+.flowchain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.15rem; }
+
+
+
+.flownode { display: flex; flex-direction: column; gap: 0.15rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.55rem; min-width: 110px; background: var(--bg); }
+
+
+
+.flownode.k-agent_started, .flownode.k-agent_completed { border-color: var(--accent); }
+
+
+
+.flownode.k-tool_started, .flownode.k-tool_finished { border-color: var(--series-1); }
+
+
+
+.fn-agent { font-size: 0.76rem; font-weight: 600; color: var(--text); }
+
+
+
+.fn-detail { font-size: 0.68rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+
+
+
+.flowarrow { color: var(--muted); font-size: 0.85rem; flex: 0 0 auto; }
+
+
+
+.crew-tools { display: flex; flex-direction: column; gap: 0.4rem; }
+
+
+
+.crew-tools-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+
+
+
+.tool-chip { font-family: ui-monospace, Consolas, monospace; font-size: 0.72rem; color: var(--series-1); border: 1px solid var(--series-1); background: color-mix(in srgb, var(--series-1) 8%, transparent); border-radius: 6px; padding: 0.1rem 0.45rem; }
+
+
+.doc-tab-root { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.tabbar { display: flex; flex-direction: row; gap: 0.15rem; flex: 0 0 auto; padding: 0.5rem 0.75rem 0; border-bottom: 1px solid var(--border); background: var(--panel); overflow-x: auto; }
+.tabbtn { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; padding: 0.5rem 0.85rem; font-size: 0.82rem; white-space: nowrap; margin-bottom: -1px; cursor: pointer; }
+.tabbtn:hover { color: var(--text); background: var(--hover); }
+.tabbtn.active { color: var(--accent); font-weight: 600; border-color: var(--border); border-bottom-color: var(--bg); background: var(--bg); }
+.panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+@charset "utf-8";
+
+
+
+.journey-tab { display: block; overflow-y: auto; height: 100%; }
+
+
+
+.journey { max-width: 820px; margin: 0px auto; padding: 1.5rem 1.75rem 3rem; color: var(--text); }
+
+
+
+.j-head h1 { font-size: 1.4rem; margin: 0px 0px 0.5rem; }
+
+
+
+.sub { color: var(--muted); line-height: 1.65; margin: 0px 0px 0.75rem; font-size: 0.92rem; }
+
+
+
+.sub strong { color: var(--text); }
+
+
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; font-size: 0.78rem; color: var(--muted); margin: 0px; }
+
+
+
+.chip { display: inline-block; font-weight: 600; font-size: 0.7rem; padding: 0.05rem 0.5rem; border-radius: 999px; margin-right: 0.15rem; }
+
+
+
+.chip.sam { color: rgb(255, 255, 255); background: var(--accent); }
+
+
+
+.chip.claude { color: var(--accent); border: 1px solid var(--accent); }
+
+
+
+.phase { margin-top: 1.6rem; }
+
+
+
+.phase h2, .closing h2 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0px 0px 0.7rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+
+
+
+.thread { display: flex; flex-direction: column; gap: 0.6rem; }
+
+
+
+.turn { display: flex; flex-direction: column; max-width: 88%; }
+
+
+
+.turn.claude { align-self: flex-start; align-items: flex-start; }
+
+
+
+.turn.sam { align-self: flex-end; align-items: flex-end; }
+
+
+
+.who { font-size: 0.68rem; color: var(--muted); margin: 0px 0.3rem 0.15rem; }
+
+
+
+.bubble { padding: 0.6rem 0.85rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.55; border: 1px solid var(--border); background: var(--panel); }
+
+
+
+.turn.sam .bubble { background: var(--accent-soft); border-color: var(--accent); border-bottom-right-radius: 3px; }
+
+
+
+.turn.claude .bubble { border-bottom-left-radius: 3px; }
+
+
+
+.footer { margin-top: 0.7rem; display: grid; gap: 0.4rem; border-left: 3px solid var(--accent); padding: 0.15rem 0px 0.15rem 0.7rem; }
+
+
+
+.fx { font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+
+
+
+.fx-label { display: inline-block; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin-right: 0.4rem; }
+
+
+
+.fx.outcome .fx-label { color: var(--accent); }
+
+
+
+.fx.why .fx-label { color: var(--muted); }
+
+
+
+.fx.outcome span:last-child { color: var(--text); }
+
+
+
+.closing { margin-top: 2rem; }
+
+
+
+.closing p { font-size: 0.9rem; line-height: 1.65; margin: 0px; }
+
+
+
+.ref { margin-top: 2rem; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+
+
+.chat-shell header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); font-weight: 600; }
+.chat-shell .messages { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.chat-shell .msg { display: flex; }
+.chat-shell .msg.user { justify-content: flex-end; }
+.chat-shell .bubble { max-width: 72ch; padding: 0.7rem 0.95rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); font-size: 0.92rem; line-height: 1.5; }
+.chat-shell .msg.user .bubble { background: var(--accent-soft); border-color: var(--accent); }
+.chat-shell .bubble .content { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-shell .bubble.briefing { max-width: none; width: 100%; overflow-x: auto; }
+.chat-shell .route { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.3rem; }
+
+.briefing-ratios {
+  display: block;
+}
+.head {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.head   strong {
+  color: var(--text);
+}
+.segnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.segnote   strong {
+  color: var(--text);
+}
+.seg-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+}
+section {
+  margin-bottom: 1.1rem;
+}
+h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.summary {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.tablewrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead   th {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody   tr.na    + tr, 
+tbody   tr:not(.operands)    + tr:not(.operands) {
+  border-top: 1px solid var(--viz-grid);
+}
+tbody   th.name-col {
+  text-align: left;
+  font-weight: 400;
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  min-width: 170px;
+}
+th.name-col {
+  display: table-cell;
+}
+.name-col {
+  white-space: normal;
+}
+.name-col   .disclose {
+  display: inline-block;
+  vertical-align: top;
+  width: 1.1rem;
+  margin-right: 0.15rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.name-col   .disclose:hover {
+  color: var(--accent);
+}
+.name-col   .disclose.hidden {
+  visibility: hidden;
+  cursor: default;
+}
+.name-text {
+  display: inline-block;
+}
+.name {
+  font-size: 0.86rem;
+}
+.formula {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+tr.open   th.name-col   .name {
+  color: var(--accent);
+}
+td.num, 
+th.num {
+  text-align: right;
+  padding: 0.45rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.latest {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+th.latest {
+  color: var(--text);
+}
+td.trend, 
+th.trend {
+  padding: 0.45rem 0 0.45rem 0.6rem;
+  text-align: right;
+}
+.spark {
+  width: 84px;
+  height: 24px;
+  overflow: visible;
+}
+.spark   polyline {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.spark   circle {
+  fill: var(--series-1);
+}
+.na   .name {
+  color: var(--muted);
+}
+.navail {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: right;
+  padding: 0.45rem 0.6rem;
+}
+tr.operands   td {
+  padding: 0.1rem 0.6rem 0.6rem 1.25rem;
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.opgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.3rem 1.2rem;
+}
+.opcell {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.opyear {
+  color: var(--muted);
+  font-size: 0.68rem;
+  min-width: 3.2rem;
+}
+.opmath {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: baseline;
+}
+.opmath.muted, 
+.opcell.absent   .opyear {
+  color: var(--muted);
+  font-style: italic;
+}
+.opop, 
+.opeq {
+  color: var(--muted);
+}
+.opres {
+  font-weight: 600;
+  color: var(--accent);
+}
+.foot {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.dcf-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border);
+}
+.dcf-h {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/*# sourceMappingURL=/briefing-ratios.css.map */
+
+.briefing-dcf {
+  display: block;
+}
+.head {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.head   strong {
+  color: var(--text);
+}
+.summary {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.tile {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+.tile   .k {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.tile   .v {
+  font-size: 1.15rem;
+  margin-top: 0.15rem;
+}
+.tile.hero   .v {
+  font-size: 1.45rem;
+  color: var(--series-1);
+}
+.tile   .s {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+h3 {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gridwrap {
+  overflow-x: auto;
+}
+table.proj {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-bottom: 0.5rem;
+}
+table.proj   thead   th {
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  padding: 0.3rem 0.6rem;
+}
+table.proj   th.name-col, 
+table.proj   td.name-col {
+  text-align: left;
+}
+table.proj   tbody   tr.base {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+table.proj   tbody   th.name-col {
+  font-weight: 400;
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  min-width: 200px;
+  white-space: normal;
+}
+table.proj   .disclose {
+  display: inline-block;
+  vertical-align: top;
+  width: 1.1rem;
+  margin-right: 0.15rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+table.proj   .disclose:hover {
+  color: var(--accent);
+}
+.name-text {
+  display: inline-block;
+}
+.sname {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.sc-bear {
+  color: var(--danger, #d66);
+}
+.sc-base {
+  color: var(--accent);
+}
+.sc-bull {
+  color: var(--series-1);
+}
+.sassump {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+table.proj   td.num, 
+table.proj   th.num {
+  text-align: right;
+  padding: 0.45rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+table.proj   .val {
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+}
+tr.workings   td {
+  padding: 0.2rem 0.6rem 0.7rem 1.4rem;
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+.wk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.wk-h {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.wk-pvs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+.pvcell {
+  display: inline-flex;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.pvy {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.bridge {
+  min-width: 240px;
+}
+.br {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  padding: 0.12rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.br.sum {
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+.br.hero   span:last-child {
+  color: var(--series-1);
+}
+.br   span:first-child {
+  color: var(--muted);
+}
+.br.sum   span:first-child {
+  color: var(--text);
+}
+table:not(.proj) {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+th {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.corner {
+  text-align: left;
+}
+td {
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: #0b0b0b;
+}
+td.s1 {
+  background: var(--seq-100);
+}
+td.s2 {
+  background: var(--seq-200);
+}
+td.s3 {
+  background: var(--seq-300);
+}
+td.s4 {
+  background: var(--seq-400);
+  color: #fff;
+}
+td.s5 {
+  background: var(--seq-500);
+  color: #fff;
+}
+td.s6 {
+  background: var(--seq-600);
+  color: #fff;
+}
+td.s7 {
+  background: var(--seq-700);
+  color: #fff;
+}
+td.central {
+  outline: 2px solid var(--text);
+  outline-offset: -1px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}
+/*# sourceMappingURL=/briefing-dcf.css.map */
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+  aside { position: static; width: auto; max-height: 42dvh; border-right: 0; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside><div class="side-head"><strong>Sessions</strong><button class="ghost">Sign out</button></div><form novalidate="" class="new-session ng-untouched ng-pristine ng-valid"><input name="company" placeholder="Ticker or company… e.g. PAG" class="ng-untouched ng-pristine ng-valid"><button type="submit" aria-label="Create session" disabled=""> + </button></form><nav><div class="session-row"><button type="button" class="session"><span class="session-title">PAG · DCF &amp; Ratios</span><span class="session-meta">9 messages</span></button><button type="button" class="ghost danger session-remove" aria-label="Delete PAG · DCF &amp; Ratios session">✕</button></div><div class="session-row"><button type="button" class="session"><span class="session-title">LAD · DCF &amp; Ratios</span><span class="session-meta">5 messages</span></button><button type="button" class="ghost danger session-remove" aria-label="Delete LAD · DCF &amp; Ratios session">✕</button></div><div class="session-row"><button type="button" class="session"><span class="session-title">NKE · DCF &amp; Ratios</span><span class="session-meta">1 messages</span></button><button type="button" class="ghost danger session-remove" aria-label="Delete NKE · DCF &amp; Ratios session">✕</button></div><div class="session-row"><button type="button" class="session"><span class="session-title">MSFT · DCF &amp; Ratios</span><span class="session-meta">1 messages</span></button><button type="button" class="ghost danger session-remove" aria-label="Delete MSFT · DCF &amp; Ratios session">✕</button></div><div class="session-row"><button type="button" class="session"><span class="session-title">PAG · DCF &amp; Ratios</span><span class="session-meta">3 messages</span></button><button type="button" class="ghost danger session-remove" aria-label="Delete PAG · DCF &amp; Ratios session">✕</button></div></nav><div class="doc-links"><button type="button" class="arch-link active"><span class="arch-icon">◇</span> Architecture &amp; docs </button></div></aside>
+  <main>
+    <div class="doc-tab-root">
+      <nav class="tabbar">
+        <button type="button" class="tabbtn active" data-tab="process-flow">Architecture & process flow</button><button type="button" class="tabbtn" data-tab="crew-ai">CrewAI functionalities</button><button type="button" class="tabbtn" data-tab="langgraph">LangGraph vs CrewAI</button><button type="button" class="tabbtn" data-tab="ui-design">UI design</button><button type="button" class="tabbtn" data-tab="runtime-trace">Runtime trace</button><button type="button" class="tabbtn" data-tab="how-built">How we built this</button><button type="button" class="tabbtn" data-tab="chat-screen">Chat screen (example)</button>
+      </nav>
+      <div class="panel" id="panel-process-flow" style="display:block"><article class="doc"><header class="doc-head"><h1>Architecture &amp; process flow</h1><p class="sub"> A supervisor / router multi-agent system — CrewAI <strong>Flows</strong> orchestrating two hierarchical <strong>Crews</strong> — over a deterministic financial-analysis core on SEC EDGAR data. Control flow lives in code; the LLM decides only inside crews. </p></header><div class="callout accent"><div class="callout-title">The core rule — agents interpret, tools compute</div> No agent has a calculator, a code interpreter, or raw database access. Every figure is produced by a deterministic tool and handed to the agents finished; prompts require quoting it verbatim with provenance. An agent that mints a number is a bug, not a feature. </div><section><h2>Full user journey — sign in to a cited answer</h2><p> There are two distinct paths. Creating a stock session performs a deterministic onboarding run so the first ratio or DCF briefing is ready immediately. Asking a question then uses the Flow and its crews to explain those prepared facts or retrieve filing narrative. </p><div class="diagram lifecycle"><svg viewBox="0 0 960 404" role="img" aria-label="End-to-end journey from email sign-in through SEC filing storage, financial calculations, and a streamed answer" preserveAspectRatio="xMidYMid meet"><defs><marker id="ah0" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--accent)"></path></marker></defs><g font-family="ui-monospace, Consolas, monospace" text-anchor="middle"><text x="28" y="28" text-anchor="start" font-size="11" fill="var(--muted)">1. Identity</text><rect x="26" y="42" width="176" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="114" y="65" font-size="12" fill="var(--text)">Email → /auth/login</text><text x="114" y="83" font-size="10" fill="var(--muted)">FastAPI validates configured email</text><rect x="250" y="42" width="176" height="58" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="338" y="65" font-size="12" fill="var(--text)">JWT issued (8h)</text><text x="338" y="83" font-size="10" fill="var(--muted)">UI stores it; requests use Bearer</text><line x1="202" y1="71" x2="250" y2="71" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah0)"></line><text x="28" y="145" text-anchor="start" font-size="11" fill="var(--muted)">2. New US stock session</text><rect x="26" y="160" width="176" height="66" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="114" y="184" font-size="12" fill="var(--text)">Ticker / company</text><text x="114" y="202" font-size="10" fill="var(--muted)">POST /sessions (ratios or DCF)</text><rect x="250" y="160" width="176" height="66" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="338" y="184" font-size="12" fill="var(--text)">resolve + EDGAR client</text><text x="338" y="202" font-size="10" fill="var(--muted)">downloads SEC companyfacts + filings</text><rect x="474" y="160" width="220" height="66" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="584" y="181" font-size="11" fill="var(--text)">data/companies/&lt;ticker&gt;_&lt;cik&gt;/</text><text x="584" y="199" font-size="10" fill="var(--muted)">companyfacts.json · submissions.json</text><text x="584" y="214" font-size="10" fill="var(--muted)">filings/10-K + 10-Q · meta.json</text><line x1="202" y1="193" x2="250" y2="193" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah0)"></line><line x1="426" y1="193" x2="474" y2="193" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah0)"></line><text x="28" y="270" text-anchor="start" font-size="11" fill="var(--muted)">3. Prepare data (deterministic — no agent calculates)</text><rect x="26" y="285" width="206" height="72" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="129" y="309" font-size="11" fill="var(--text)">embed_company()</text><text x="129" y="327" font-size="10" fill="var(--muted)">10-K narrative → chunks + metadata</text><text x="129" y="342" font-size="10" fill="var(--muted)">data/chroma/ · filing_narrative</text><rect x="280" y="285" width="206" height="72" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="383" y="309" font-size="11" fill="var(--text)">Ratio engine</text><text x="383" y="327" font-size="10" fill="var(--muted)">companyfacts.json → 5-year ratios</text><text x="383" y="342" font-size="10" fill="var(--muted)">with formulas + operands</text><rect x="534" y="285" width="206" height="72" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="637" y="309" font-size="11" fill="var(--text)">DCF engine</text><text x="637" y="327" font-size="10" fill="var(--muted)">facts → bear / base / bull + grid</text><text x="637" y="342" font-size="10" fill="var(--muted)">no LLM-generated figures</text><rect x="788" y="285" width="146" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="861" y="314" font-size="11" fill="var(--text)">Opening briefing</text><text x="861" y="334" font-size="10" fill="var(--muted)">stored + rendered</text><line x1="232" y1="321" x2="280" y2="321" stroke="var(--border)" stroke-width="1.5" marker-end="url(#ah0)"></line><line x1="486" y1="321" x2="534" y2="321" stroke="var(--border)" stroke-width="1.5" marker-end="url(#ah0)"></line><line x1="740" y1="321" x2="788" y2="321" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah0)"></line></g></svg></div><ol class="steps"><li><span class="k">Email login</span> — FastAPI checks the submitted email against the configured allow-list value, signs an HS256 JWT with <code>sub</code>, <code>iat</code>, and <code>exp</code>, and returns it. Angular keeps the token in local storage and its interceptor attaches <code>Authorization: Bearer …</code> to protected calls.</li><li><span class="k">Stock onboarding</span> — entering a US ticker or company name creates a typed session. The deterministic resolver selects its SEC identity; the deterministic EDGAR client then fetches submissions, company facts, and the five-year 10-K / 10-Q set. It is not an agent browsing the internet.</li><li><span class="k">Local records</span> — each issuer is kept under <code>data/companies/&lt;TICKER&gt;_&lt;CIK&gt;/</code>: <code>companyfacts.json</code> is the numerical source, <code>submissions.json</code> is the filing index, and <code>filings/10-K</code> / <code>filings/10-Q</code> hold the raw SEC documents. For example, PAG is stored in <code>data/companies/PAG_0001019849/</code>.</li><li><span class="k">Narrative index</span> — <code>embed_company()</code> extracts visible text from downloaded 10-Ks, chunks it with source metadata, and stores it in the persistent Chroma collection <code>filing_narrative</code> under <code>data/chroma/</code>. The Research crew's Filing Librarian can invoke the same download and embed tools, but the session setup and Flow ingestion do this deterministically before the agents run.</li><li><span class="k">Numbers</span> — the pure ratio engine reads <code>companyfacts.json</code> and makes the ratio tables; the pure DCF engine uses the same facts to make the scenarios and WACC × terminal-growth grid. During session creation FastAPI calls these engines directly and stores the opening briefing. No crew or agent creates financial figures.</li><li><span class="k">A user question</span> — a chat message enqueues a job that runs <code>AnalysisFlow</code>. The <code>@router</code> (Haiku) classifies it <code>numeric</code>, <code>narrative</code>, or <code>hybrid</code>, and progress streams to the UI over SSE.</li><li><span class="k">Which crew answers</span> — <strong>numeric</strong> goes to the <strong>analyst desk</strong>: the Chief Financial Analyst (tool-less supervisor) rewrites the question and delegates to the Ratio or DCF specialist, who reads the already-computed figures via tools. <strong>narrative</strong> goes to the <strong>research crew</strong>, whose Filing Researcher retrieves cited passages from Chroma. <strong>hybrid</strong> runs both and joins them.</li><li><span class="k">Summarize &amp; return</span> — the supervisor reconciles the specialists' findings into one answer, keeping every figure verbatim and every claim cited; the citation guardrail rejects anything uncited. The finished message is persisted and streamed back — the actual computed data, explained, never invented.</li></ol></section><section><h2>The Flow</h2><p> Each question runs through <code>AnalysisFlow</code>: ingestion is plain Python, a cheap router classifies the question, and one or both crews answer. A <code>hybrid</code> question fans out to both crews and joins with <code>and_()</code> before a final synthesis — the crew-to-crew seam where outputs meet in Flow state, not inside either crew. </p><div class="diagram"><svg viewBox="0 0 860 220" role="img" aria-label="AnalysisFlow diagram" preserveAspectRatio="xMidYMid meet"><defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--accent)"></path></marker></defs><g font-size="12" font-family="ui-monospace, Consolas, monospace" text-anchor="middle"><rect x="16" y="90" width="120" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="76" y="107" fill="var(--text)">@start</text><text x="76" y="122" fill="var(--muted)" font-size="10">ensure_data</text><rect x="176" y="90" width="120" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="236" y="107" fill="var(--text)">@router</text><text x="236" y="122" fill="var(--muted)" font-size="10">classify (Haiku)</text><rect x="356" y="20" width="150" height="38" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="431" y="43" fill="var(--text)" font-size="11">numeric → analyst desk</text><rect x="356" y="92" width="150" height="38" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="431" y="115" fill="var(--text)" font-size="11">hybrid → both crews</text><rect x="356" y="164" width="150" height="38" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="431" y="187" fill="var(--text)" font-size="11">narrative → research</text><rect x="560" y="92" width="120" height="38" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="620" y="111" fill="var(--text)" font-size="11">and_() join</text><text x="620" y="124" fill="var(--muted)" font-size="9">synthesize</text><rect x="724" y="90" width="120" height="42" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="784" y="115" fill="var(--text)">answer</text><line x1="136" y1="110" x2="176" y2="110" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="296" y1="106" x2="356" y2="42" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="296" y1="110" x2="356" y2="111" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="296" y1="114" x2="356" y2="180" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="506" y1="111" x2="560" y2="111" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="680" y1="111" x2="724" y2="111" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"></line><line x1="506" y1="39" x2="724" y2="100" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"></line><line x1="506" y1="183" x2="724" y2="122" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"></line></g></svg></div></section><section><h2>The agent roster</h2><div class="tablewrap"><table><thead><tr><th>Agent</th><th>Crew / role</th><th>Model</th><th>Tools (all deterministic)</th></tr></thead><tbody><tr><td class="mono accent-t">Research Director</td><td>Research crew · supervisor</td><td><span class="badge">Opus 4.8</span></td><td class="muted">— (delegates only)</td></tr><tr><td class="mono accent-t">Filing Librarian</td><td>Research crew</td><td><span class="badge">Opus 4.8</span></td><td class="muted">resolve_company, download_sec_filings, embed_filings</td></tr><tr><td class="mono accent-t">Filing Researcher</td><td>Research crew</td><td><span class="badge">Opus 4.8</span></td><td class="muted">search_filings (RAG over narrative)</td></tr><tr><td class="mono accent-t">Chief Financial Analyst</td><td>Analyst desk · supervisor</td><td><span class="badge">Opus 4.8</span></td><td class="muted">— (rewrites queries, synthesizes)</td></tr><tr><td class="mono accent-t">Ratio Analyst</td><td>Analyst desk</td><td><span class="badge">Opus 4.8</span></td><td class="muted">get_ratios, get_fact_series, list_line_items</td></tr><tr><td class="mono accent-t">DCF Valuation Analyst</td><td>Analyst desk</td><td><span class="badge">Opus 4.8</span></td><td class="muted">get_dcf</td></tr><tr><td class="mono accent-t">Macro &amp; Industry Analyst</td><td>Analyst desk</td><td><span class="badge">Opus 4.8</span></td><td class="muted">search_filings (filings text only)</td></tr><tr><td class="mono accent-t">Router (classify)</td><td>Flow @router</td><td><span class="badge">Haiku 4.5</span></td><td class="muted">— (3-way classification)</td></tr></tbody></table></div><p class="fine"> Supervisors carry no tools — CrewAI requires a tool-less manager, which matches the design. The router uses Haiku (classification, not analysis); every analyst uses Opus. </p></section><section><h2>Layer responsibilities</h2><div class="tablewrap"><table><thead><tr><th>Layer</th><th>Kind</th><th>Responsibility</th></tr></thead><tbody><tr><td class="mono accent-t">EDGAR client</td><td><span class="badge subtle">tool</span></td><td class="muted">HTTP only — rate limiting, retries, caching, mandatory contact User-Agent. Knows nothing about finance.</td></tr><tr><td class="mono accent-t">Normalizer + fact tools</td><td><span class="badge subtle">plain Python</span></td><td class="muted">Raw companyfacts JSON → typed annual facts. Resolves concept-drift chains, dedupes restatements, filters annual periods by length.</td></tr><tr><td class="mono accent-t">Ratio engine</td><td><span class="badge subtle">pure functions</span></td><td class="muted">f(facts) → ratios across 5 categories, with operands and honest "not disclosed". No I/O, no LLM. Correctness is won here.</td></tr><tr><td class="mono accent-t">DCF engine</td><td><span class="badge subtle">pure functions</span></td><td class="muted">Assumptions in, valuation out. Bear/base/bull projection scenarios + a WACC × terminal-growth sensitivity grid.</td></tr><tr><td class="mono accent-t">RAG (Chroma)</td><td><span class="badge subtle">tool</span></td><td class="muted">Local-embedding vector search over filing narrative only — never over financial tables. Narrative agents only.</td></tr><tr><td class="mono accent-t">FastAPI</td><td><span class="badge subtle">service</span></td><td class="muted">Loopback JWT API. Preemptive deterministic briefings on session create; chat routed through the Flow as an async job + SSE.</td></tr><tr><td class="mono accent-t">Angular UI</td><td><span class="badge subtle">client</span></td><td class="muted">Login → sessions → chat. Renders briefings visually: ratio tables, DCF scenarios/heatmap, streamed phase progress.</td></tr></tbody></table></div></section><section><h2>Request path — a chat message</h2><ol class="steps"><li><span class="k">POST /sessions/{id}/messages</span> — JWT-protected. Persists the user turn, enqueues an in-memory job, and returns <code>202 {job_id}</code> immediately.</li><li><span class="k">Worker thread</span> runs <code>AnalysisFlow</code>; each phase (ingest → route → research / analysis → synthesize) is emitted as a progress event.</li><li><span class="k">Who answers</span> — the Router classifies the query as <code>numeric</code>, <code>narrative</code>, or <code>hybrid</code>. Numeric questions go to the Analyst desk: its Chief Financial Analyst delegates to the Ratio Analyst (<code>get_ratios</code> / fact-series tools), DCF Valuation Analyst (<code>get_dcf</code>), and/or Macro &amp; Industry Analyst (filing search). Narrative questions go to the Research crew, whose Research Director delegates narrative retrieval to the Filing Researcher (<code>search_filings</code>). Hybrid questions run both crews in parallel; the Flow merges their cited reports without changing the figures.</li><li><span class="k">Actual data back to the UI</span> — specialists receive completed deterministic tool output or cited Chroma passages; supervisors summarize it. The final response is saved in SQLite, then the job sends the persisted message over SSE. Angular appends that message and refreshes the session count.</li><li><span class="k">GET /jobs/{id}/stream</span> — the UI consumes Server-Sent Events over fetch (JWT in the header, not the URL), streaming phase text into the pending bubble.</li><li><span class="k">done</span> — the final assistant message is persisted regardless of the stream, so a dropped connection never loses the answer.</li></ol><div class="callout amber"><div class="callout-title">Why the API can't be synchronous</div> A hybrid question against a live LLM runs an 8–15 call crew and takes 60–150s — a blocking POST would hit browser and proxy timeouts. The job + SSE split (DESIGN §3.4) makes live mode viable. </div></section><section><h2>Guardrails &amp; data discipline</h2><div class="cards"><div class="card"><div class="card-h">Numbers discipline</div> Every figure an agent states must be quoted verbatim from tool output with provenance. No computing, deriving, or rounding into new figures. </div><div class="card"><div class="card-h">Cited answers</div> A task guardrail rejects answers with no filing citation; the model retries with that feedback rather than shipping uncited claims. </div><div class="card"><div class="card-h">Concept drift &amp; restatements</div> No single XBRL tag spans history, so line items resolve through ordered fallback chains; restated periods dedupe on (start, end) keeping the latest filing. </div><div class="card"><div class="card-h">Consolidated only</div> SEC companyfacts carries no segment axis — ratios are firm-wide, and the UI says so rather than fabricating a business-line split. </div></div></section></article></div><div class="panel" id="panel-crew-ai" style="display:none"><article class="doc"><header class="doc-head"><h1>CrewAI functionalities &amp; how they're implemented</h1><p class="sub"> The backend leans on CrewAI's two layers — <strong>Flows</strong> for deterministic control and <strong>Crews</strong> for supervised agents — plus its tool, guardrail and custom-LLM hooks. Each row maps a primitive to where it lives here; the snippets are the real wiring. </p></header><section><h2>How the agents divide the work</h2><p> Two supervised crews. The <strong>research crew</strong> makes sure the data exists and reads the narrative; the <strong>analyst desk</strong> turns the deterministic numbers into commentary. Each supervisor delegates and reconciles — it never pulls data itself. </p><div class="tablewrap"><table><thead><tr><th>Agent</th><th>Crew</th><th>Responsibility</th></tr></thead><tbody><tr><td class="mono accent-t">Research Director</td><td><span class="badge subtle">Research</span></td><td class="muted">Supervisor — delegates to the librarian and researcher, then consolidates. No tools.</td></tr><tr><td class="mono accent-t">Filing Librarian</td><td><span class="badge subtle">Research</span></td><td class="muted">Ensures data exists: resolve → download → embed. Reports availability, nothing more.</td></tr><tr><td class="mono accent-t">Filing Researcher</td><td><span class="badge subtle">Research</span></td><td class="muted">Reads narrative via RAG and answers qualitative questions, citing each filing.</td></tr><tr><td class="mono accent-t">Chief Financial Analyst</td><td><span class="badge subtle">Analyst desk</span></td><td class="muted">Supervisor — rewrites the question into precise briefs, routes to specialists, reconciles. No tools.</td></tr><tr><td class="mono accent-t">Ratio Analyst</td><td><span class="badge subtle">Analyst desk</span></td><td class="muted">Explains ratios from get_ratios / get_fact_series — what moved and why.</td></tr><tr><td class="mono accent-t">DCF Valuation Analyst</td><td><span class="badge subtle">Analyst desk</span></td><td class="muted">Explains the DCF grid and bear/base/bull scenarios from get_dcf.</td></tr><tr><td class="mono accent-t">Macro &amp; Industry Analyst</td><td><span class="badge subtle">Analyst desk</span></td><td class="muted">Industry / economic context — from management’s own words in the filings only.</td></tr></tbody></table></div></section><section><div class="tablewrap"><table><thead><tr><th>Feature</th><th>CrewAI primitive</th><th>Where in this project</th></tr></thead><tbody><tr><td>Deterministic orchestration</td><td class="mono accent-t">Flow[State] + @start</td><td class="muted">AnalysisFlow ingests data before any agent runs</td></tr><tr><td>Question routing</td><td class="mono accent-t">@router</td><td class="muted">classify() → numeric | narrative | hybrid (Haiku)</td></tr><tr><td>Event subscription</td><td class="mono accent-t">@listen(label)</td><td class="muted">two listeners on the same "hybrid" label</td></tr><tr><td>Parallel join</td><td class="mono accent-t">and_(a, b)</td><td class="muted">synthesis fires only after BOTH hybrid branches finish</td></tr><tr><td>Typed shared state</td><td class="mono accent-t">Flow[AskState]</td><td class="muted">a Pydantic model carries findings between steps</td></tr><tr><td>Supervisor / hierarchy</td><td class="mono accent-t">Process.hierarchical + manager_agent</td><td class="muted">tool-less Chief Analyst &amp; Research Director</td></tr><tr><td>Agent-to-agent delegation</td><td class="mono accent-t">allow_delegation=True</td><td class="muted">manager delegates; workers gain an ask-coworker tool</td></tr><tr><td>Task-to-task context</td><td class="mono accent-t">Task(context=[…])</td><td class="muted">the answer task reads the prepare task output</td></tr><tr><td>Crew-to-crew handoff</td><td class="mono accent-t">Flow state</td><td class="muted">research + analysis outputs meet in AskState</td></tr><tr><td>Deterministic tools</td><td class="mono accent-t">@tool</td><td class="muted">get_ratios / get_dcf / get_fact_series</td></tr><tr><td>Output validation</td><td class="mono accent-t">Task(guardrail=…)</td><td class="muted">_cited rejects answers with no filing citation</td></tr><tr><td>Per-agent models</td><td class="mono accent-t">Agent(llm=…)</td><td class="muted">analysts on Opus 4.8, router on Haiku 4.5</td></tr><tr><td>Custom LLM provider</td><td class="mono accent-t">subclass BaseLLM</td><td class="muted">StubLLM runs the whole pipeline offline, zero cost</td></tr></tbody></table></div><div class="codeblock"><div class="cb-title">The Flow — routing, fan-out, and a join</div><p class="cb-explain">AnalysisFlow is the deterministic spine. @start ingests data (plain Python, no LLM); @router classifies the question with Haiku; a hybrid question fans out to two @listen branches on the same label, and and_() waits for BOTH before synthesizing — the seam where the two crews’ outputs meet.</p><div class="cb-caption">agents/flow.py</div><pre class="code"><code>class AnalysisFlow(Flow[AskState]):
+    @start()
+    def ensure_data(self):
+        download_company(self.state.company)   # cached — no LLM
+        embed_company(self.state.company)
+        return "ready"
+
+    @router(ensure_data)
+    def classify(self):
+        raw = router_llm().call(ROUTER_PROMPT.format(q=self.state.question))
+        self.state.route = normalize(raw)      # numeric | narrative | hybrid
+        return self.state.route
+
+    @listen("hybrid")
+    def hybrid_research(self):
+        self.state.narrative_findings = research_crew().kickoff(inputs=...).raw
+
+    @listen("hybrid")
+    def hybrid_numbers(self):
+        self.state.numeric_findings = analysis_crew().kickoff(inputs=...).raw
+
+    @listen(and_(hybrid_research, hybrid_numbers))   # join: waits for BOTH
+    def hybrid_synthesize(self):
+        self.state.answer = analyst_llm().call(
+            "Merge these two reports … keep every figure exactly as written")</code></pre></div><div class="codeblock"><div class="cb-title">Typed shared state — Flow[AskState]</div><p class="cb-explain">State is a Pydantic model threaded through every step. Each branch writes its findings into it; the join reads them back. This is how two crews communicate without ever calling each other directly.</p><div class="cb-caption">agents/flow.py</div><pre class="code"><code>class AskState(BaseModel):
+    company: str = ""
+    question: str = ""
+    route: str = ""
+    narrative_findings: str = ""   # written by the research branch
+    numeric_findings: str = ""     # written by the analysis branch
+    answer: str = ""               # written by the join</code></pre></div><div class="codeblock"><div class="cb-title">Hierarchical crew with a tool-less supervisor</div><p class="cb-explain">Process.hierarchical + a manager_agent gives a supervisor that delegates. The supervisor deliberately has no tools — CrewAI requires that, and it matches the design: it rewrites the query and reconciles findings, it never pulls data itself.</p><div class="cb-caption">agents/crews.py — the analyst desk</div><pre class="code"><code>chief_analyst = Agent(               # supervisor — NO tools
+    role="Chief Financial Analyst",
+    goal="Rewrite each question into precise briefs for the right "
+         "specialists, then reconcile their findings.",
+    llm=analyst_llm(),
+    allow_delegation=True,
+)
+
+return Crew(
+    agents=[ratio_agent, dcf_agent, macro_agent],
+    tasks=[answer],
+    manager_agent=chief_analyst,     # the supervisor
+    process=Process.hierarchical,    # delegates to specialists
+)</code></pre></div><div class="codeblock"><div class="cb-title">A specialist — only its tools, its own model</div><p class="cb-explain">Each analyst gets only the tools its job needs and allow_delegation=False. The DCF analyst can call get_dcf and nothing else — a leverage analyst handed a DCF tool would use it.</p><div class="cb-caption">agents/crews.py</div><pre class="code"><code>dcf_agent = Agent(
+    role="DCF Valuation Analyst",
+    goal="Explain the DCF valuation and what each assumption does.",
+    backstory="You work from the deterministic DCF engine only. The grid "
+              "is the answer … you never adjust numbers yourself.",
+    tools=[get_dcf],                 # only the tool it needs
+    llm=analyst_llm(),               # Opus 4.8
+    allow_delegation=False,
+)</code></pre></div><div class="codeblock"><div class="cb-title">Task-to-task context</div><p class="cb-explain">Tasks pass results forward with context=[…] — the answer task reads the prepare task’s availability report, and a guardrail validates the final output.</p><div class="cb-caption">agents/crews.py — the research crew</div><pre class="code"><code>prepare = Task(
+    description="Ensure filings for {company} are downloaded and indexed.",
+    expected_output="A short data-availability report.",
+)
+answer = Task(
+    description="Using the filing text, answer: {question}",
+    expected_output="A grounded answer citing each filing.",
+    context=[prepare],       # task-to-task: sees the availability report
+    guardrail=_cited,        # output validation (below)
+)</code></pre></div><div class="codeblock"><div class="cb-title">The citation guardrail</div><p class="cb-explain">A guardrail is a plain function returning (ok, value-or-feedback). On failure the model retries with the feedback string instead of shipping an uncited claim.</p><div class="cb-caption">agents/crews.py</div><pre class="code"><code>def _cited(output):                  # Task(guardrail=_cited)
+    text = output.raw.lower()
+    if any(m in text for m in ("filed", "10-k", "10-q", "accn")):
+        return True, output
+    return False, ("Rejected: no citations. Reference the filings "
+                   "behind every claim (form and filed date).")</code></pre></div><div class="codeblock"><div class="cb-title">Deterministic tools — @tool</div><p class="cb-explain">The compute layer. A @tool is a plain function; the engine computes, the tool just serializes finished figures with provenance. The docstring forbids the agent from deriving anything new.</p><div class="cb-caption">tools/analysis_tools.py</div><pre class="code"><code>from crewai.tools import tool
+
+@tool("Get DCF valuation with sensitivity grid")
+def get_dcf(company: str, wacc: float = 0.10, terminal_growth: float = 0.025) -&gt; str:
+    """Present the GRID as the answer — a single point value is false
+    precision. Never adjust these numbers; to explore an assumption
+    change, call again with different wacc / terminal_growth."""
+    res = compute_dcf(company, wacc=wacc, terminal_growth=terminal_growth)
+    return json.dumps(asdict(res), indent=1)   # agent only serializes</code></pre></div><div class="codeblock"><div class="cb-title">Per-agent models — Opus to analyze, Haiku to route</div><p class="cb-explain">CrewAI lets every agent (and the router) pick its own model. Analysts run on Opus; the 3-way router runs on the cheaper, faster Haiku. LLM_STUB swaps in an offline stub.</p><div class="cb-caption">llm.py</div><pre class="code"><code>ANALYST = "anthropic/claude-opus-4-8"
+ROUTER  = "anthropic/claude-haiku-4-5"
+
+def analyst_llm():
+    if settings.llm_stub:
+        return StubLLM()                       # offline, zero-cost
+    return LLM(model=ANALYST, api_key=settings.anthropic_api_key)</code></pre></div><div class="codeblock"><div class="cb-title">A custom LLM provider for offline testing</div><p class="cb-explain">StubLLM subclasses CrewAI’s BaseLLM, so the entire pipeline — flow, crews, delegation, guardrails — runs with zero API calls. Router prompts get deterministic keyword classification; everything else returns a canned ReAct “Final Answer” with a citation so the guardrail passes.</p><div class="cb-caption">llm_stub.py</div><pre class="code"><code>from crewai.llms.base_llm import BaseLLM
+
+class StubLLM(BaseLLM):
+    def __init__(self, **data):
+        data.setdefault("model", "stub/offline")
+        super().__init__(**data)
+
+    def call(self, messages, tools=None, **_):
+        low = flatten(messages).lower()
+        if "answer with one word: numeric, narrative, or hybrid" in low:
+            return "hybrid" if is_numeric(low) else "narrative"
+        return STUB_ANSWER          # canned, with a citation line</code></pre></div></section><section><h2>The query lifecycle — from EDGAR to answer</h2><p> A question flows left to right: ingestion pulls the data, the router picks a path, the right specialists call deterministic tools, and the answer is assembled with citations. </p><div class="diagram"><svg viewBox="0 0 900 200" role="img" aria-label="Query lifecycle" preserveAspectRatio="xMidYMid meet"><defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--accent)"></path></marker></defs><g font-size="11" font-family="ui-monospace, Consolas, monospace" text-anchor="middle"><rect x="12" y="62" width="150" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="87" y="86" fill="var(--text)">User question</text><text x="87" y="101" fill="var(--muted)" font-size="9">"debt-to-equity trend?"</text><rect x="190" y="62" width="158" height="56" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="269" y="82" fill="var(--text)">@start ensure_data</text><text x="269" y="97" fill="var(--muted)" font-size="9">EDGAR facts + filings</text><text x="269" y="109" fill="var(--muted)" font-size="9">→ Chroma embed (cached)</text><rect x="376" y="62" width="150" height="56" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="451" y="84" fill="var(--text)">@router classify</text><text x="451" y="99" fill="var(--muted)" font-size="9">numeric | narrative | hybrid</text><rect x="554" y="62" width="150" height="56" rx="8" fill="var(--panel)" stroke="var(--border)"></rect><text x="629" y="82" fill="var(--text)">specialists</text><text x="629" y="97" fill="var(--muted)" font-size="9">call deterministic</text><text x="629" y="109" fill="var(--muted)" font-size="9">@tools</text><rect x="732" y="62" width="150" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect><text x="807" y="86" fill="var(--text)">cited answer</text><text x="807" y="101" fill="var(--muted)" font-size="9">guardrail checks it</text><text x="629" y="150" fill="var(--accent)" font-size="10">facts · ratios · dcf · RAG</text><line x1="629" y1="118" x2="629" y2="140" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3"></line><line x1="162" y1="90" x2="190" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah2)"></line><line x1="348" y1="90" x2="376" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah2)"></line><line x1="526" y1="90" x2="554" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah2)"></line><line x1="704" y1="90" x2="732" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah2)"></line></g></svg></div></section><section><h2>How data is fetched from EDGAR</h2><p> The SEC publishes every filing as a free, structured API — no scraping. A rate-limited client pulls the filing index, <code>companyfacts.json</code> (the numbers), and the 10-K/10-Q documents (the narrative) into a per-company folder. Agents reach it only through tools. </p><div class="codeblock"><div class="cb-title">The rate-limited client — HTTP only</div><p class="cb-explain">The client does HTTP and nothing else, enforcing the two non-negotiable SEC rules in one place: a User-Agent with a real contact email (403 without it) and ≤ 8 req/s (SEC allows 10 — headroom). Retries with backoff on 429. It knows nothing about finance.</p><div class="cb-caption">edgar/client.py</div><pre class="code"><code>class EdgarClient:
+    def __init__(self):
+        settings.require("edgar_user_agent")      # SEC 403s without a contact email
+        self._c = httpx.Client(timeout=60, follow_redirects=True,
+            headers={"User-Agent": settings.edgar_user_agent})
+
+    def get(self, url, *, retries=3):
+        for attempt in range(retries):
+            _limiter.acquire()                    # ≤ 8 req/s, shared across threads
+            r = self._c.get(url)
+            if r.status_code == 429:              # backoff on rate-limit
+                time.sleep(2 ** attempt); continue
+            r.raise_for_status()
+            return r</code></pre></div><div class="codeblock"><div class="cb-title">download_company — index, numbers, documents</div><p class="cb-explain">One call pulls three things into data/companies/&lt;TICKER&gt;_&lt;CIK&gt;/: the filing index (submissions.json), companyfacts.json (every XBRL fact — the numbers), and the 10-K/10-Q HTML documents (the narrative). Filtered to the 5-year window; re-runs skip existing files because filings are immutable.</p><div class="cb-caption">edgar/download.py</div><pre class="code"><code>with EdgarClient() as client:
+    subs  = client.submissions(cik)        # filing index    → submissions.json
+    facts = client.company_facts(cik)      # ALL XBRL numbers → companyfacts.json
+
+    wanted = [row for row in index         # index transposed from columns → rows
+              if row["form"] in ("10-K", "10-Q")
+              and int(row["filingDate"][:4]) &gt;= since_year]      # 5-year window
+
+    for row in wanted:                     # filing HTML → filings/&lt;form&gt;/
+        url = client.filing_doc_url(cik, row["accessionNumber"], row["primaryDocument"])
+        client.download_to(url, target)    # immutable → skip if already present</code></pre></div><div class="codeblock"><div class="cb-title">The tool the agent actually calls</div><p class="cb-explain">Agents never fetch directly. The Research crew’s Filing Librarian first calls resolve_company (ambiguity raises — it never guesses the issuer; this is how "Penske Truck Leasing" got caught as not-in-EDGAR), then this @tool. The LLM only chooses when and for whom; the download itself is deterministic.</p><div class="cb-caption">tools/edgar_tools.py</div><pre class="code"><code>@tool("Download SEC filings for a company")
+def download_sec_filings(company, years=5, forms="10-K,10-Q") -&gt; str:
+    rep = download_company(company, since_year=default_since_year(years))
+    return json.dumps(asdict(rep))         # the agent sees a report, not raw bytes</code></pre></div></section><section><h2>How RAG is implemented</h2><p> Retrieval covers <strong>narrative only</strong> — MD&amp;A, risk factors, footnote prose. Financial tables never get embedded; those numbers come from <code>companyfacts.json</code> via deterministic tools, because embeddings are lossy and consecutive fiscal years are the most textually similar text in a filing (ask for FY2024, get FY2023). </p><div class="codeblock"><div class="cb-title">Chroma — embedded, local model, narrative only</div><p class="cb-explain">Chroma runs embedded — a local file store under data/chroma/, no server process. Text is embedded by the bundled all-MiniLM-L6-v2 model on the machine: free, offline, no API key. Only narrative (MD&amp;A, risk factors, footnotes) is indexed — never the financial tables, which live in companyfacts.</p><div class="cb-caption">rag/store.py</div><pre class="code"><code>@lru_cache(maxsize=1)
+def client():
+    return chromadb.PersistentClient(path=str(settings.chroma_path))   # local files, no server
+
+def collection():
+    return client().get_or_create_collection(
+        "filing_narrative", metadata={"hnsw:space": "cosine"})
+    # embeddings: Chroma's bundled all-MiniLM-L6-v2 (ONNX) — local, free, no key</code></pre></div><div class="codeblock"><div class="cb-title">Paragraph-aware chunking (a real bug fix)</div><p class="cb-explain">Chunking is paragraph-aware so a risk factor isn’t sliced mid-sentence. The while-loop matters: 2022+ inline-XBRL filings extract as one enormous paragraph, and the naïve splitter dropped them — 5 of 6 PAG 10-Ks embedded as zero chunks until oversized paragraphs were sliced instead of skipped.</p><div class="cb-caption">rag/ingest.py — chunking quality is retrieval quality</div><pre class="code"><code>def _chunks(text):
+    paras, out, buf = split_paragraphs(text), [], ""
+    for p in paras:
+        if len(buf) + len(p) &lt;= CHUNK_CHARS:      # pack whole paragraphs (~4k chars)
+            buf = join(buf, p); continue
+        out.append(buf); buf = tail(buf, OVERLAP_CHARS) + p
+        while len(buf) &gt; CHUNK_CHARS:             # a giant inline-XBRL paragraph
+            out.append(buf[:CHUNK_CHARS])         # is SLICED, never dropped
+            buf = buf[CHUNK_CHARS - OVERLAP_CHARS:]
+    return [c for c in out if len(c) &gt;= MIN_CHUNK_CHARS]</code></pre></div><div class="codeblock"><div class="cb-title">Search — filter first, then similarity</div><p class="cb-explain">search pre-filters by company (and optionally form) via metadata before the vector search, then returns passages with provenance. Without the pre-filter, another company’s FY2019 text can outrank the passage you actually want. The search_filings @tool wraps this and attaches a citation to every hit.</p><div class="cb-caption">rag/store.py</div><pre class="code"><code>def search(query, *, cik=None, form=None, n_results=6):
+    where = {"cik": cik}                    # metadata filter FIRST, then similarity
+    res = collection().query(query_texts=[query], n_results=n_results, where=where)
+    # → each hit carries {form, filing_date, accession} so the agent can cite it</code></pre></div></section><section><h2>When a new query about the data comes in</h2><p>How a question is handled, end to end:</p><ol class="steps"><li><span class="k">@router</span> (Haiku) classifies it — <code>numeric</code>, <code>narrative</code>, or <code>hybrid</code>.</li><li><span class="k">numeric</span> → the analyst desk. The Chief Analyst rewrites the ask and delegates to the Ratio or DCF specialist.</li><li>The specialist calls a deterministic tool (<code>get_ratios</code> / <code>get_dcf</code> / <code>get_fact_series</code>), which resolves the right XBRL concept, filters annual periods by length, dedupes restatements, and returns finished figures with provenance.</li><li><span class="k">narrative</span> → the research crew. The Filing Researcher calls <code>search_filings</code> (RAG) and quotes cited passages.</li><li><span class="k">hybrid</span> → both run in parallel; <code>and_()</code> joins them and the synthesis keeps every figure verbatim.</li><li>The citation guardrail rejects any answer with no filing reference before it ships.</li></ol><div class="codeblock"><div class="cb-title">Resolving a number — chains, period length, dedupe</div><p class="cb-explain">When a specialist asks for a figure, this deterministic tool resolves it through an ordered fallback chain (no single XBRL tag spans history), filters annual periods by their actual length — because fy/fp describe the filing, not the fact — dedupes restatements, and returns finished values with provenance and precomputed YoY. The agent quotes; it never derives.</p><div class="cb-caption">tools/facts_tools.py</div><pre class="code"><code>LINE_ITEMS = {                              # ordered fallback chains — concept drift
+    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax",
+                "Revenues", "SalesRevenueNet"],
+    "total_debt": ["LongTermDebt", "LongTermDebtNoncurrent", "..."],
+}
+
+def _is_annual(e):                          # fy / fp name the FILING, not the fact
+    return 330 &lt;= (end - start).days &lt;= 380   # so filter annual periods by LENGTH
+
+@tool("Get annual financial fact series")
+def get_fact_series(company, line_item, years=5) -&gt; str:
+    concept, rows = _annual_series(facts, LINE_ITEMS[line_item])  # resolve + dedupe
+    return json.dumps({"resolved_concept": concept, "series": rows})</code></pre></div></section><section><h2>More CrewAI features — small snippets</h2><p> A grab-bag of CrewAI capabilities. Ones tagged <span class="tag tin">in the project</span> are wired in today; those tagged <span class="tag thow">how to add</span> show the one or two lines it would take to enable them here. </p><div class="codeblock"><div class="cb-title"> Process modes — hierarchical vs sequential <span class="tag tin"> in the project </span></div><div class="cb-caption">agents/crews.py</div><pre class="code"><code>Crew(process=Process.hierarchical, manager_agent=chief_analyst)  # used here
+# Crew(process=Process.sequential)   # simplest: tasks run in order, no manager</code></pre></div><div class="codeblock"><div class="cb-title"> Manager by LLM instead of a manager agent <span class="tag thow"> how to add </span></div><div class="cb-caption">alternative to manager_agent</div><pre class="code"><code>Crew(process=Process.hierarchical,
+     manager_llm="anthropic/claude-opus-4-8")   # CrewAI auto-creates the manager</code></pre></div><div class="codeblock"><div class="cb-title"> Delegation / ask-a-coworker <span class="tag tin"> in the project </span></div><div class="cb-caption">agents/crews.py</div><pre class="code"><code>Agent(role="Filing Researcher", allow_delegation=True)
+# allow_delegation=True auto-adds "Delegate work" + "Ask question to coworker" tools</code></pre></div><div class="codeblock"><div class="cb-title"> Crew memory (short-term + entity) <span class="tag thow"> how to add </span></div><div class="cb-caption">persist context across kickoffs</div><pre class="code"><code>Crew(agents=[...], tasks=[...], memory=True)   # needs an embedder (local or provider)
+# lets a follow-up ("now compare to last year") reuse earlier context</code></pre></div><div class="codeblock"><div class="cb-title"> Caps on loops &amp; request rate <span class="tag thow"> how to add </span></div><div class="cb-caption">bound cost and runaway agents</div><pre class="code"><code>Agent(role="Ratio Analyst", max_iter=5, max_rpm=10)  # cap tool loops &amp; req/min
+Crew(agents=[...], max_rpm=30)                       # crew-wide ceiling</code></pre></div><div class="codeblock"><div class="cb-title"> Structured, typed task output <span class="tag thow"> how to add </span></div><div class="cb-caption">validate a specialist’s answer shape</div><pre class="code"><code>class RatioBrief(BaseModel):
+    headline: str
+    watch_items: list[str]
+Task(description="...", output_pydantic=RatioBrief)  # parsed &amp; validated output</code></pre></div><div class="codeblock"><div class="cb-title"> Async &amp; batch kickoff <span class="tag thow"> how to add </span></div><div class="cb-caption">parallelise across companies</div><pre class="code"><code>await flow.kickoff_async(inputs={"company": "PAG", "question": q})
+crew.kickoff_for_each(inputs=[{"company": c} for c in universe])  # fan out</code></pre></div><div class="codeblock"><div class="cb-title"> Resumable flows — @persist <span class="tag thow"> how to add </span></div><div class="cb-caption">checkpoint long runs</div><pre class="code"><code>from crewai.flow.persistence import persist
+@persist                       # state saved after each step → resume after a crash
+class AnalysisFlow(Flow[AskState]): ...</code></pre></div><div class="codeblock"><div class="cb-title"> Human-in-the-loop <span class="tag thow"> how to add </span></div><div class="cb-caption">gate a risky step for approval</div><pre class="code"><code>Task(description="Confirm the DCF assumptions before valuing", human_input=True)
+# execution pauses for a human to approve/edit before continuing</code></pre></div><div class="codeblock"><div class="cb-title"> Step / task callbacks — the metrics seam <span class="tag thow"> how to add </span></div><div class="cb-caption">observe every agent step</div><pre class="code"><code>def on_step(step): ...   # inspect step.agent, tool, output
+Crew(agents=[...], step_callback=on_step, task_callback=on_task)</code></pre></div><div class="codeblock"><div class="cb-title"> Tool-result caching <span class="tag thow"> how to add </span></div><div class="cb-caption">skip repeat computes</div><pre class="code"><code>@tool("Get all financial ratios by category", cache_function=lambda args, res: True)
+def get_ratios(company): ...   # same company → served from cache, no recompute</code></pre></div><div class="codeblock"><div class="cb-title"> Planning before execution <span class="tag thow"> how to add </span></div><div class="cb-caption">let the crew draft a plan first</div><pre class="code"><code>Crew(agents=[...], tasks=[...], planning=True)   # a planner drafts step-by-step
+# before the crew runs — useful for multi-part analyst questions</code></pre></div></section></article></div><div class="panel" id="panel-langgraph" style="display:none"><article class="doc"><header class="doc-head"><h1>LangGraph vs CrewAI</h1><p class="sub"> The sibling project (resume-classifier) is built on <strong>LangGraph</strong>; this one is built on <strong>CrewAI</strong>. Both orchestrate multiple agents, but they start from different places — LangGraph hands you a state machine to assemble edge by edge; CrewAI hands you a team of role-playing agents and a Flow layer for the deterministic parts. </p></header><section><h2>Side by side</h2><div class="tablewrap"><table><thead><tr><th>Dimension</th><th>LangGraph</th><th>CrewAI (here)</th></tr></thead><tbody><tr><td class="accent-t">Mental model</td><td class="muted">A graph of nodes wired together by edges</td><td class="muted">A crew of role-based agents, plus Flows for the deterministic parts</td></tr><tr><td class="accent-t">Defining an agent</td><td class="muted">A node is just a function: def node(state) -&gt; dict</td><td class="muted">A first-class Agent(role, goal, backstory, tools, llm)</td></tr><tr><td class="accent-t">Control flow</td><td class="muted">You wire every edge by hand (add_edge / add_conditional_edges)</td><td class="muted">Crew process (sequential | hierarchical) + Flow decorators (@start/@router/@listen)</td></tr><tr><td class="accent-t">Routing</td><td class="muted">A router function returns a branch key → mapped to the next node</td><td class="muted">@router in a Flow; inside a crew the manager LLM decides delegation</td></tr><tr><td class="accent-t">Shared state</td><td class="muted">A typed blackboard with reducers (Annotated[list, add])</td><td class="muted">Flow[State] plus Task context and outputs</td></tr><tr><td class="accent-t">Supervisor pattern</td><td class="muted">Built by hand — a supervisor node that routes</td><td class="muted">Built in — Process.hierarchical + manager_agent</td></tr><tr><td class="accent-t">Loops</td><td class="muted">An edge pointing back to an earlier node</td><td class="muted">Flow @listen re-entry / crew iteration (bounded)</td></tr><tr><td class="accent-t">Memory / resume</td><td class="muted">A checkpointer (MemorySaver), one thread_id per run</td><td class="muted">@persist on Flows; built-in crew/agent memory</td></tr><tr><td class="accent-t">Observability</td><td class="muted">graph.stream / astream_events, LangSmith tracing</td><td class="muted">An event bus + verbose logs; SSE added at the app layer here</td></tr><tr><td class="accent-t">Feels like</td><td class="muted">Assembling a state machine</td><td class="muted">Staffing and briefing a team</td></tr></tbody></table></div></section><section><h2>The same idea, both ways — routing</h2><div class="codeblock"><div class="cb-title">Routing in LangGraph — an explicit conditional edge</div><p class="cb-explain">The sibling resume-classifier project. A pure router function returns a branch key; add_conditional_edges maps each key to the next node (or back to an earlier one to form a loop).</p><div class="cb-caption">LangGraph — the sibling project</div><pre class="code"><code>def route_after_ingestion(state) -&gt; str:      # pure fn: state → key
+    return "retry" if state["result"] == "retry" else "continue"
+
+graph.add_conditional_edges("ingestion_agent", route_after_ingestion, {
+    "retry": "ingestion_agent",     # ← loops back to itself
+    "continue": "classifier_agent",
+})</code></pre></div><div class="codeblock"><div class="cb-title">Routing in CrewAI — a decorator on the Flow</div><p class="cb-explain">This project. @router turns a method’s return value into the branch label; @listen methods subscribe to that label. The routing table lives in the decorators, not a separate edge map.</p><div class="cb-caption">CrewAI — this project</div><pre class="code"><code>@router(ensure_data)
+def classify(self):
+    self.state.route = normalize(router_llm().call(ROUTER_PROMPT...))
+    return self.state.route          # numeric | narrative | hybrid
+
+@listen("hybrid")                    # branches subscribe to the label
+def hybrid_research(self): ...</code></pre></div><div class="callout accent"><div class="callout-title">Why CrewAI here</div> The problem is literally an analyst desk — a supervisor who rewrites a question and hands it to the right specialist — so CrewAI's role-based agents and built-in hierarchical delegation mapped onto it with almost no scaffolding, while a Flow gave the deterministic spine (@router + and_() join). LangGraph would model the same thing as an explicit graph: more manual edge wiring, but finer control and first-class checkpointing. Neither is strictly better — they trade convenience for control. </div></section><section><h2>When to reach for each</h2><div class="cards two"><div class="card"><div class="card-h">Choose LangGraph when…</div><ul><li>You want explicit, low-level control over every transition — a state machine you assemble edge by edge.</li><li>The workflow is graph-shaped with many branches and loops you want to see and test individually.</li><li>You need first-class checkpointing, resumable / time-travel runs, and per-node streaming.</li><li>The agents are mostly deterministic functions; the intelligence lives in the routing, not role-play.</li><li>You want framework-minimal, function-based nodes and fine-grained tracing (LangSmith).</li></ul></div><div class="card"><div class="card-h">Choose CrewAI when…</div><ul><li>The problem maps to roles on a team — a supervisor delegating to specialists — and you want that out of the box.</li><li>You want hierarchical delegation and role / goal / backstory prompting without wiring it yourself.</li><li>You want a higher-level “crew” mental model and less boilerplate to stand up collaborating agents.</li><li>You still want deterministic control for the pipeline parts — CrewAI Flows give you that (as here).</li><li>Task orchestration (context passing, guardrails) matters more than bespoke graph topology.</li></ul></div></div><p class="fine"> Rule of thumb: <strong>LangGraph</strong> if the value is in the control graph itself (branches, loops, checkpoints); <strong>CrewAI</strong> if the value is in role-played agents collaborating and you want the team abstraction for free. This project wanted both — an analyst desk (CrewAI crews) on a deterministic spine (a CrewAI Flow). </p></section><section><h2>Concept → our implementation</h2><p>Each orchestration concept, where it lives in this backend, and its LangGraph equivalent:</p><div class="tablewrap"><table><thead><tr><th>Concept</th><th>In our backend (CrewAI)</th><th>LangGraph equivalent</th></tr></thead><tbody><tr><td class="accent-t">Supervisor</td><td class="mono muted">crews.py — chief_analyst + manager_agent (Process.hierarchical)</td><td class="muted">A hand-built supervisor node that routes</td></tr><tr><td class="accent-t">Router</td><td class="mono muted">flow.py — classify() under @router</td><td class="muted">add_conditional_edges(node, router_fn, map)</td></tr><tr><td class="accent-t">Specialist agent</td><td class="mono muted">crews.py — ratio_agent / dcf_agent / macro_agent</td><td class="muted">A node function (or create_react_agent)</td></tr><tr><td class="accent-t">Tool</td><td class="mono muted">tools/*.py — @tool get_ratios / get_dcf / search_filings</td><td class="muted">A bound tool / ToolNode</td></tr><tr><td class="accent-t">Shared state</td><td class="mono muted">flow.py — Flow[AskState] (Pydantic)</td><td class="muted">A typed blackboard + reducers</td></tr><tr><td class="accent-t">Guardrail</td><td class="mono muted">crews.py — Task(guardrail=_cited)</td><td class="muted">A validation node on an edge</td></tr><tr><td class="accent-t">Offline testing</td><td class="mono muted">llm_stub.py — StubLLM(BaseLLM)</td><td class="muted">A fake LLM / patched node</td></tr></tbody></table></div><p class="fine"> The full snippets for each of these live in the <strong>CrewAI functionalities</strong> tab. </p></section><section><h2>Cost of the LLM calls</h2><p> The frameworks bill differently because they decide differently <em>how many</em> LLM calls a request makes. </p><div class="tablewrap"><table><thead><tr><th>Dimension</th><th>LangGraph</th><th>CrewAI (here)</th></tr></thead><tbody><tr><td class="accent-t">Calls per request</td><td class="muted">You pick exactly which nodes hit the LLM (sibling app: 3 of 10)</td><td class="muted">Hierarchical delegation adds manager turns — a hybrid question is ~8–15 calls</td></tr><tr><td class="accent-t">Token drivers</td><td class="muted">Only the node prompts you write</td><td class="muted">Role/goal/backstory + delegation chatter + task context on every agent</td></tr><tr><td class="accent-t">Predictability</td><td class="muted">High — a fixed graph runs the same nodes every time</td><td class="muted">Lower — the manager LLM decides how many delegations happen</td></tr><tr><td class="accent-t">Cost controls</td><td class="muted">Keep deterministic nodes LLM-free; one model per node</td><td class="muted">Cheap model for the router, cap max_iter / max_rpm, cache tools</td></tr><tr><td class="accent-t">In this project</td><td class="muted">—</td><td class="muted">Router on Haiku, analysts on Opus, LLM_STUB=1 for zero-cost end-to-end tests</td></tr></tbody></table></div></section><section><h2>Deployment strategy</h2><div class="cards"><div class="card"><div class="card-h">LangGraph</div> Deploy on LangGraph Platform (managed) or self-host the compiled graph behind an API. Durable state needs a checkpointer backed by Postgres/Redis; scale by replicating the graph server. </div><div class="card"><div class="card-h">CrewAI</div> Wrap the Flow/crew behind your own API (FastAPI here) or use crewai deploy / CrewAI Enterprise. Long runs need a worker + queue so the request thread doesn’t block. </div><div class="card"><div class="card-h">This project</div> FastAPI on 127.0.0.1, async job on a thread + SSE. To productionise: move jobs to a task queue (Celery/RQ), a reverse proxy with TLS, per-user quotas, and secrets in a vault. </div></div></section><section><h2>Guardrails — two implementations</h2><p> Both frameworks reject bad output and retry, but the mechanism differs: CrewAI attaches a validator to the <em>task</em>; LangGraph makes validation a <em>node</em> with a conditional edge that loops back. </p><div class="codeblock"><div class="cb-title"> CrewAI — a guardrail is a function on the Task <span class="tag tin"> in the project </span></div><div class="cb-caption">agents/crews.py</div><pre class="code"><code>def _cited(output):                   # Task(guardrail=_cited)
+    ok = any(m in output.raw.lower() for m in ("filed", "10-k", "accn"))
+    return (True, output) if ok else (False, "Rejected: cite the filing.")
+# on failure the SAME agent retries with the feedback, inside the crew</code></pre></div><div class="codeblock"><div class="cb-title"> LangGraph — a guardrail is a node + a conditional edge <span class="tag thow"> how to add </span></div><div class="cb-caption">the sibling-framework equivalent</div><pre class="code"><code>def check(state): return {"ok": bool(CITE.search(state["answer"]))}
+graph.add_conditional_edges("answer",
+    lambda s: "pass" if s["ok"] else "retry",
+    {"pass": END, "retry": "answer"})   # the retry loop is explicit in the graph</code></pre></div></section><section><h2>Hallucination — risk &amp; control at each step</h2><p> The one failure that would poison this app is an agent inventing a number. The architecture closes that door at every step — the same discipline applies whichever framework runs it. </p><div class="tablewrap"><table><thead><tr><th>Step</th><th>Hallucination risk</th><th>Control</th></tr></thead><tbody><tr><td class="accent-t">Producing a figure</td><td class="muted">The agent invents a number that looks right</td><td class="muted">Tools compute; agents never mint numbers — the core rule. Every figure is pre-computed.</td></tr><tr><td class="accent-t">Citing a source</td><td class="muted">A fabricated form / date / accession</td><td class="muted">Citation guardrail requires a real marker; can assert the accn exists in submissions.json.</td></tr><tr><td class="accent-t">Merging reports (hybrid)</td><td class="muted">Numbers drift during synthesis</td><td class="muted">Prompt: keep every figure verbatim; post-hoc assert each number appears in tool output.</td></tr><tr><td class="accent-t">Routing</td><td class="muted">A mis-route wastes calls or misses data</td><td class="muted">Haiku classify with a deterministic keyword fallback if the label is invalid.</td></tr><tr><td class="accent-t">Retrieval (RAG)</td><td class="muted">Returns the wrong company / fiscal year</td><td class="muted">Metadata pre-filter by cik/form; numbers are never sourced from RAG at all.</td></tr><tr><td class="accent-t">Tool arguments</td><td class="muted">Wrong issuer or period requested</td><td class="muted">Resolver raises on ambiguity (never guesses); annual periods filtered by length.</td></tr></tbody></table></div></section><section><h2>Logs &amp; observability</h2><p> CrewAI exposes a <code>step_callback</code> / event bus per agent step, and everything runs behind FastAPI — so metrics and traces attach at two seams: the agent step and the HTTP request. Prometheus + Grafana for metrics; Dynatrace (or Grafana Tempo) via OpenTelemetry for distributed traces. </p><div class="codeblock"><div class="cb-title"> Prometheus + Grafana — metrics via a step callback <span class="tag thow">how to add</span></div><div class="cb-caption">expose /metrics for Prometheus to scrape</div><pre class="code"><code>from prometheus_client import Counter, Histogram, make_asgi_app
+LLM_CALLS = Counter("agent_llm_calls_total", "LLM calls", ["agent", "model"])
+TOOL_SECS = Histogram("agent_tool_seconds", "Tool latency", ["tool"])
+
+def on_step(step):                       # Crew(step_callback=on_step)
+    LLM_CALLS.labels(step.agent, step.model).inc()
+
+app.mount("/metrics", make_asgi_app())   # Prometheus scrapes → Grafana dashboards</code></pre></div><div class="codeblock"><div class="cb-title"> Dynatrace — OpenTelemetry spans per agent/tool <span class="tag thow">how to add</span></div><div class="cb-caption">Dynatrace &amp; Grafana Tempo ingest OTLP</div><pre class="code"><code>from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+FastAPIInstrumentor.instrument_app(app)              # every HTTP request traced
+
+with tracer.start_as_current_span("tool.get_dcf") as s:
+    s.set_attribute("company", ticker)
+    out = get_dcf(ticker)                # span → OTLP exporter → Dynatrace</code></pre></div></section><section><h2>Security — auth &amp; rate limiting</h2><p> Today the app is single-user on loopback with an email-issued JWT. Scaling to real users means real auth (OAuth2 / OIDC) and per-identity throttling — the project already rate-limits its <em>outbound</em> EDGAR calls (<code>edgar/client.py</code>, ≤ 8 req/s), and the same sliding-window idea extends <em>inbound</em> to cap queries per user or per IP. </p><div class="codeblock"><div class="cb-title"> JWT — single provisioned email (today) <span class="tag tin"> in the project </span></div><div class="cb-caption">api/auth.py</div><pre class="code"><code>def issue_token(email):
+    if email.lower() != settings.auth_email:       # one provisioned email
+        raise HTTPException(401, "Not authorized")   # same error as a malformed login
+    return jwt.encode({"sub": email, "exp": now + ttl}, settings.jwt_secret, "HS256")
+
+def current_user(creds = Depends(HTTPBearer())):   # every non-auth route depends on this
+    return jwt.decode(creds.credentials, settings.jwt_secret, ["HS256"])["sub"]</code></pre></div><div class="codeblock"><div class="cb-title"> Per-user / per-IP query quota (e.g. N per hour) <span class="tag thow"> how to add </span></div><div class="cb-caption">a FastAPI dependency — throttle by number of queries</div><pre class="code"><code>_hits: dict[str, deque] = defaultdict(deque)
+def rate_limit(request: Request, user: str = Depends(current_user)):
+    key = user                          # or request.client.host for per-IP
+    now, q = time.monotonic(), _hits[key]
+    while q and now - q[0] &gt; 3600: q.popleft()      # 1-hour sliding window
+    if len(q) &gt;= 100:                               # 100 queries / hour
+        raise HTTPException(429, "Query quota exceeded")
+    q.append(now)
+
+@app.post("/sessions/{sid}/messages", dependencies=[Depends(rate_limit)])
+async def chat(...): ...</code></pre></div><div class="codeblock"><div class="cb-title"> OAuth2 / OIDC instead of email-JWT <span class="tag thow"> how to add </span></div><div class="cb-caption">swap identification for real auth</div><pre class="code"><code>oauth = OAuth2AuthorizationCodeBearer(authorizationUrl=..., tokenUrl=...)
+def current_user(token = Depends(oauth)):
+    claims = verify_jwt(token, jwks=PROVIDER_JWKS)  # validate against the provider keys
+    return claims["email"]                          # scopes/roles → per-tool authorisation</code></pre></div></section></article></div><div class="panel" id="panel-ui-design" style="display:none"><article class="doc"><header class="doc-head"><h1>UI design</h1><p class="sub"> The front end is <strong>Angular 22</strong> — standalone components, signals, no NgModules. Its one job is to make deterministic numbers legible, so the design leans on structure and a restrained dataviz palette rather than chrome. </p></header><section><h2>Components</h2><div class="tablewrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody><tr><td class="mono accent-t">login</td><td class="muted">Email → JWT. The same 401 for a wrong email and a malformed request, so nothing about who is provisioned leaks.</td></tr><tr><td class="mono accent-t">auth interceptor + guard</td><td class="muted">Attaches the Bearer token to every call and bounces a 401 back to the login screen.</td></tr><tr><td class="mono accent-t">chat</td><td class="muted">Sessions sidebar + message thread. Optimistic user bubble; a pending bubble streams live phase text over SSE.</td></tr><tr><td class="mono accent-t">briefing-ratios</td><td class="muted">Year-columned ratio tables, trend sparklines, per-year operand drill-down, and the segment note — and it embeds the DCF section.</td></tr><tr><td class="mono accent-t">briefing-dcf</td><td class="muted">Stat tiles, bear/base/bull projection scenarios, a sequential heatmap, and a valuation-bridge drill-down.</td></tr><tr><td class="mono accent-t">architecture / design-journey</td><td class="muted">These documentation tabs — rendered from typed data, styled with the same tokens.</td></tr><tr><td class="mono accent-t">api service</td><td class="muted">Typed HTTP plus the fetch + ReadableStream reader that consumes the SSE job stream with the JWT in the header.</td></tr></tbody></table></div></section><section><h2>Design principles</h2><div class="cards"><div class="card"><div class="card-h">One source of numbers</div> The backend sends a JSON payload plus a text fallback; the UI and the agents read the same figures, so the visual layer adds no new place for numbers to diverge. </div><div class="card"><div class="card-h">Dataviz discipline</div> A single-hue sequential ramp for magnitude (the DCF heatmap), sparklines with no legend, deltas in neutral ink — a rising debt/equity is not "green = good" — and tabular numerals everywhere. </div><div class="card"><div class="card-h">Token-driven theme</div> Every colour is a CSS variable, so the whole app recolours from one block. The light-green theme was a token swap, not a component sweep. </div><div class="card"><div class="card-h">Progressive disclosure</div> Ratios and the DCF show the headline first; a ▸ expands to the exact operands ("current assets $6.19B / current liabilities $6.28B = 0.99") — provenance on demand, not clutter by default. </div><div class="card"><div class="card-h">Streaming feedback</div> A live LLM run takes minutes, so the composer streams phase text ("Analyst desk working the numbers…") into a pending bubble over SSE instead of freezing. </div><div class="card"><div class="card-h">Signals, standalone</div> Angular 22 signals for state and standalone components with explicit imports — no NgModules, minimal boilerplate. </div></div></section></article></div><div class="panel" id="panel-runtime-trace" style="display:none"><article class="doc"><header class="doc-head"><h1>Runtime trace — which agent did what</h1><p class="sub"> Captured live, not reconstructed from logs: every <code>AgentExecutionStarted/Completed</code>, <code>TaskStarted/Completed</code>, and <code>ToolUsageStarted/Finished</code> event CrewAI's event bus fires during a chat run is recorded by <code>agents/trace.py</code>, scoped per-run with a <code>contextvars</code> collector so concurrent jobs never mix traces, then persisted on the answer message. Session creation (the ratios/DCF briefing) never appears here — it's deterministic, no crew runs. </p></header><section><button class="refresh">↻ Refresh</button><div class="trace-card"><div class="trace-head"><span class="trace-ticker">PAG</span><span class="badge subtle">hybrid</span><span class="trace-q">"Why is the debt to equity ratio rising?"</span><span class="trace-time muted">2026-07-19T02:41:58+00:00</span></div><div class="tablewrap"><table class="trace-table"><thead><tr><th>#</th><th>Agent</th><th>Event</th><th>Task / tool</th><th>At</th></tr></thead><tbody><tr class="k-task_started"><td class="mono muted">1</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:41:57.694</td></tr><tr class="k-agent_started"><td class="mono muted">2</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:41:57.762</td></tr><tr class="k-agent_completed"><td class="mono muted">3</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:57.826</td></tr><tr class="k-task_completed"><td class="mono muted">4</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:57.835</td></tr><tr class="k-task_started"><td class="mono muted">5</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Using the filing text, answer: Why is the debt to equity ratio rising?
+Ground every claim in retrieved passages.</td><td class="mono muted time">02:41:57.867</td></tr><tr class="k-agent_started"><td class="mono muted">6</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Using the filing text, answer: Why is the debt to equity ratio rising?
+Ground every claim in retrieved passages.</td><td class="mono muted time">02:41:57.876</td></tr><tr class="k-agent_completed"><td class="mono muted">7</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:57.944</td></tr><tr class="k-task_completed"><td class="mono muted">8</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:57.962</td></tr><tr class="k-task_started"><td class="mono muted">9</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Answer this question about PAG: Why is the debt to equity ratio rising?
+Delegate to whichever specialists the question touches; a question may need several. Rec</td><td class="mono muted time">02:41:58.059</td></tr><tr class="k-agent_started"><td class="mono muted">10</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Answer this question about PAG: Why is the debt to equity ratio rising?
+Delegate to whichever specialists the question touches; a question may need several. Rec</td><td class="mono muted time">02:41:58.099</td></tr><tr class="k-agent_completed"><td class="mono muted">11</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:58.149</td></tr><tr class="k-task_completed"><td class="mono muted">12</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:41:58.166</td></tr></tbody></table></div><div class="flow-h">Process flow — the actual path this run took</div><div class="flowchain"><div class="flownode k-task_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_completed">task completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Using the filing text, answer: Why is the…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Using the filing text, answer: Why is the…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_completed">task completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Answer this question about PAG: Why is th…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Answer this question about PAG: Why is th…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-task_completed">task completed</span></div></div><div class="flow-h">Tools used, by crew</div><div class="crew-tools"><span class="muted fine"> No tools were called — this run used the offline stub LLM (<code>LLM_STUB=1</code>), which returns a canned "Final Answer" immediately instead of looping through a real tool call. </span></div></div><div class="trace-card"><div class="trace-head"><span class="trace-ticker">PAG</span><span class="badge subtle">hybrid</span><span class="trace-q">"What is the current ratio trend?"</span><span class="trace-time muted">2026-07-19T02:35:51+00:00</span></div><div class="tablewrap"><table class="trace-table"><thead><tr><th>#</th><th>Agent</th><th>Event</th><th>Task / tool</th><th>At</th></tr></thead><tbody><tr class="k-task_started"><td class="mono muted">1</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:35:51.347</td></tr><tr class="k-agent_started"><td class="mono muted">2</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:35:51.361</td></tr><tr class="k-agent_completed"><td class="mono muted">3</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.397</td></tr><tr class="k-task_completed"><td class="mono muted">4</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.397</td></tr><tr class="k-agent_started"><td class="mono muted">5</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Using the filing text, answer: What is the current ratio trend?
+Ground every claim in retrieved passages.</td><td class="mono muted time">02:35:51.408</td></tr><tr class="k-task_started"><td class="mono muted">6</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Using the filing text, answer: What is the current ratio trend?
+Ground every claim in retrieved passages.</td><td class="mono muted time">02:35:51.413</td></tr><tr class="k-agent_completed"><td class="mono muted">7</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.430</td></tr><tr class="k-task_completed"><td class="mono muted">8</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.430</td></tr><tr class="k-task_started"><td class="mono muted">9</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:35:51.630</td></tr><tr class="k-agent_started"><td class="mono muted">10</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:35:51.666</td></tr><tr class="k-agent_completed"><td class="mono muted">11</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_completed">agent completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.683</td></tr><tr class="k-task_completed"><td class="mono muted">12</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-task_completed">task completed</span></td><td class="muted detail"></td><td class="mono muted time">02:35:51.690</td></tr></tbody></table></div><div class="flow-h">Process flow — the actual path this run took</div><div class="flowchain"><div class="flownode k-task_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_completed">task completed</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Using the filing text, answer: What is th…</span></div><span class="flowarrow">→</span><div class="flownode k-task_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Using the filing text, answer: What is th…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_completed">task completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_completed"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_completed">agent completed</span></div><span class="flowarrow">→</span><div class="flownode k-task_completed"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-task_completed">task completed</span></div></div><div class="flow-h">Tools used, by crew</div><div class="crew-tools"><span class="muted fine"> No deterministic tools were called on this run. </span></div></div><div class="trace-card"><div class="trace-head"><span class="trace-ticker">PAG</span><span class="badge subtle">error</span><span class="trace-q">"What is the current ratio trend?"</span><span class="trace-time muted">2026-07-19T02:32:42+00:00</span></div><div class="tablewrap"><table class="trace-table"><thead><tr><th>#</th><th>Agent</th><th>Event</th><th>Task / tool</th><th>At</th></tr></thead><tbody><tr class="k-task_started"><td class="mono muted">1</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:32:40.755</td></tr><tr class="k-agent_started"><td class="mono muted">2</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:32:40.843</td></tr><tr class="k-task_started"><td class="mono muted">3</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-task_started">task started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:32:40.867</td></tr><tr class="k-agent_started"><td class="mono muted">4</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:32:40.942</td></tr><tr class="k-agent_started"><td class="mono muted">5</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:32:41.331</td></tr><tr class="k-agent_started"><td class="mono muted">6</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:32:41.390</td></tr><tr class="k-agent_started"><td class="mono muted">7</td><td class="mono accent-t">Research Director</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Ensure SEC filing data for PAG is downloaded and indexed for search. Report what is available: forms, date range, index size.</td><td class="mono muted time">02:32:41.676</td></tr><tr class="k-agent_started"><td class="mono muted">8</td><td class="mono accent-t">Chief Financial Analyst</td><td><span class="kind-badge k-agent_started">agent started</span></td><td class="muted detail">Answer this question about PAG: What is the current ratio trend?
+Delegate to whichever specialists the question touches; a question may need several. Reconcile </td><td class="mono muted time">02:32:41.708</td></tr></tbody></table></div><div class="flow-h">Process flow — the actual path this run took</div><div class="flowchain"><div class="flownode k-task_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-task_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-task_started">task started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Research Director</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Ensure SEC filing data for PAG is downloa…</span></div><span class="flowarrow">→</span><div class="flownode k-agent_started"><span class="fn-agent">Chief Financial Analyst</span><span class="kind-badge k-agent_started">agent started</span><span class="fn-detail">Answer this question about PAG: What is t…</span></div></div><div class="flow-h">Tools used, by crew</div><div class="crew-tools"><span class="muted fine"> No deterministic tools were called on this run. </span></div></div></section></article></div><div class="panel" id="panel-how-built" style="display:none"><article class="journey"><header class="j-head"><h1>How we built this app</h1><p class="sub"> This app didn't start from a spec — it started from a one-line idea and was groomed into shape over a long back-and-forth between <strong>Sam</strong> and <strong>Claude</strong>. Two moves shaped almost every decision: Claude probing a live API before designing against it, and Sam cutting scope in a single decisive sentence. The very first exchange reframed the whole thing twice — what Sam called "macro analysis" was really <em>fundamental</em> analysis, and what looked like a RAG app was really a deterministic financial engine with a RAG sidecar. One rule fell out of that and survived every later pivot: <strong>agents interpret, deterministic tools compute — an agent must never produce a number.</strong></p><p class="legend"><span class="chip sam">Sam</span> the product owner, directing <span class="chip claude">Claude</span> the engineer, thinking out loud </p></header><section class="phase"><h2>1 · The opening ask</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">I want to build a macro-analysis app. It pulls five years of a company's data straight from its official sources, stores everything locally, and runs a RAG pipeline over ChromaDB on top. Let's refine the idea and design it properly before writing any code.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Before I design against anything, three forks are worth calling out. One — "macro" analysis and company fundamentals are genuinely different disciplines; which do you actually want? Two — scraping company websites is fragile, and the SEC already publishes the same filings as a free, structured API (EDGAR). Three — RAG over raw numbers is a known trap. So: which market, what does "macro" mean to you concretely, and at what scale?</div></div><div class="turn sam"><div class="who">Sam</div><div class="bubble">US markets, EDGAR is fine. By analysis I mean ratios, cash-flow use, dividends versus reinvestment, other income, DCF, inventory turns, the order book, retained earnings. Single user — just me — with a JWT tied to one email.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>US / EDGAR chosen; scope defined as company fundamentals; a single-user app with JWT for one configured email.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>Sam's own scope list gave the game away — almost everything on it is arithmetic on tagged financial data, not semantic search. That one observation drove the whole architecture.</span></div></div></section><section class="phase"><h2>2 · The double reframe</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">The analysis should cover fundamentals — turnover ratios, debt-to-equity, cash flow (is cash being drained by dividends or reinvested?), how capital and debt are used, what other income implies, a DCF valuation, inventory management and turnover, asset ratios — each as its own section with a clear view. Plus the order book and retained earnings.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Two reframes first. One: this is fundamental analysis, not macro. Two — the big one — it isn't really a RAG app. It's a deterministic financial engine with a RAG sidecar: numbers come from SQL, prose comes from Chroma, and the model narrates both while computing neither. Now let me probe EDGAR live before I design against it… and it's worse than the textbook: Apple's revenue sits under three different XBRL tags across the years (concept drift), 37 annual revenue facts cover only 21 real periods (restatements triple-count), companyfacts has no segment axis at all, and Apple has zero backlog tags — the order book often just isn't disclosed.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>DESIGN.md: EDGAR → concept-resolution chains → restatement dedupe → pure-function ratio engine → deterministic DCF (sensitivity grid primary) → narrow RAG → query router. Concept resolution and hand-verified ratios first; RAG deliberately last.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>Every hazard was verified against live data before a line of app code existed. A naive build would have shown five different values for one fiscal year and a four-year hole in a five-year chart — confidently, and silently.</span></div></div></section><section class="phase"><h2>3 · The CrewAI pivot</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">I want the whole backend on CrewAI — several supervisor agents, each owning one capability: cash-flow analysis, DCF, fetching data from the internet, and so on. Angular on the front.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Happy to use CrewAI — but here's the line that defines the app: agents orchestrate and interpret, deterministic tools compute, and an agent must never produce a number. Sorting your agents against that: the "DCF agent" and the "internet-fetch agent" aren't agents, they're tools — an LLM asked to calculate a DCF will hallucinate one very fluently, and fetching from EDGAR involves zero judgment. "Cash-flow analysis" splits in two — a tool for the math, an agent for the judgment. For the mapping: a Flow for the fixed pipeline, hierarchical Crews with a manager_agent for supervision, and "multiple supervisors" just means a Flow orchestrating multiple crews. One snag — CrewAI needs Python under 3.14 and you're on 3.14.6.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>AnalysisFlow (a deterministic spine with @router) feeding hierarchical crews; agents deferred until the engines they'd narrate were hand-verified.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>The classic way agent projects fail is wrapping arithmetic in nondeterminism. Keeping every number in pure functions made the agents replaceable, testable, and honest — and made stub-mode testing possible later.</span></div></div></section><section class="phase"><h2>4 · The segments question</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">You said the segments question is still open and blocking scope — what does that actually refer to?</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">It's a fork on the word "sections." It could just mean grouping ratios in the UI — that's free. Or it could mean per-business-segment analysis, like iPhone versus Services — and that's effectively impossible from companyfacts, which I've verified carries no segment axis. Doing it for real means parsing raw XBRL instance documents, roughly doubling the ingestion work.</div></div><div class="turn sam"><div class="who">Sam</div><div class="bubble">UI grouping is fine.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>Consolidated-only limitation documented, and later surfaced in the UI itself as a segment note.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>The single biggest scope fork in the project, closed cheaply — because the limitation was verified up front, not discovered mid-build.</span></div></div></section><section class="phase"><h2>5 · DuckDB vs ChromaDB</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Why DuckDB rather than ChromaDB? And does it run as an embedded library, or as a standalone server like MySQL?</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">They're not competing — they do different jobs. Embeddings are lossy: you can't recover the exact integer from a vector, and they do no arithmetic. The killer detail is that consecutive fiscal years are the most textually similar content in a filing, so a semantic search for FY2024 will confidently hand you FY2023. So numbers live in SQL, prose lives in Chroma. And on your second question — DuckDB and Chroma both run embedded, in-process. The whole backend is pip-install only: no database server, no Docker.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>Hybrid store — DuckDB / companyfacts for numbers, Chroma for narrative, no servers anywhere.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>These were comprehension checks, not scope changes — and answering concretely, with the FY2023/FY2024 trap, cemented why the hybrid design exists.</span></div></div></section><section class="phase"><h2>6 · Two hats — analyst and engineer</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Put on a senior equity-analyst hat: you've got $100 million to put into this stock — how would you build a system to analyze it? Then switch to senior software engineer getting this ready to deploy: DDoS, intrusion prevention, SQL injection, JWT auth.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Analyst hat, honestly: what we've specced is a ratio calculator, and nobody deploys $100M off ratios. To earn that you'd want peer percentiles — EDGAR's frames endpoint gives them; I pulled 4,991 filers in one call and Apple's margin lands at the 94th percentile — plus 17 years of history, point-in-time as-reported data, earnings-quality checks, a reverse DCF. Engineer hat: there's nothing to deploy yet. DDoS isn't solvable in app code and is moot on 127.0.0.1. The real asset to protect is the Anthropic API key and the rule that no LLM output ever becomes SQL. JWT's fine, but on localhost it buys optionality, not security.</div></div><div class="turn sam"><div class="who">Sam</div><div class="bubble">Let's not include frames — it's too technical. And keep it to five years; don't go to 17.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>Frames declined; history capped at five years; a security-controls table added; ratios stay context-free by explicit choice.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>This drew the app's honest boundary: it describes one company's numbers, without peer context or recommendations, and its threat model is the API key, not the public SEC data.</span></div></div></section><section class="phase"><h2>7 · Build start, and the Penske correction</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Phase 1: download the filings now and organize them into per-company folders — start with Penske Truck Leasing. Have the tool do the download at runtime.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Quick check before I build — Penske Truck Leasing is a private joint venture and isn't in the SEC ticker map at all. The only Penske there is Penske Automotive Group, ticker PAG. Which issuer do you actually want?</div></div><div class="turn sam"><div class="who">Sam</div><div class="bubble">PAG is correct.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Built the rate-limited EDGAR client, a resolver that takes ticker / name / CIK and surfaces ambiguity instead of guessing, per-company folders, and runtime tools that take the company as an argument. A few things fell out of this stretch: a Python 3.12 venv (3.14 won't work), the crewai[anthropic] extra is required, CrewAI's default Anthropic model is retired so models must be pinned, and EDGAR returns 403 without a contact email in the User-Agent — so your email goes in .env. And per your rule, I deleted the out-of-window filings to hold the five-year line.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>EDGAR client + resolver + per-company folders + runtime tools; the 5-year window enforced.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>Downloading the wrong Penske would have been a silent wrong-issuer bug. Resolve-then-confirm became the resolver's design — ambiguity raises, never guesses.</span></div></div></section><section class="phase"><h2>8 · Tooling — and three silent-corruption bugs</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Implement the CrewAI agents, set up ChromaDB, and embed the downloaded data. I want multiple supervisor and worker agents, inter-agent communication, the supporting tools — and I want to exercise the full range of CrewAI's capabilities.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Built the Chroma ingestion, the retrieval tool, and the deterministic facts tool — and testing each against real PAG data caught three bugs that would have shipped silently. One: the chunker was dropping entire inline-XBRL filings whose text extracts as a single giant paragraph — five of six 10-Ks embedded as zero chunks. Two: the fy/fp trap — those fields describe the filing, not the fact, so a 10-K's quarterly disclosures all claim fp="FY", and my first revenue query returned five different "FY2025" values; fixed by filtering on actual period length, 330–380 days. Three: the Windows cp1252 console choked on zero-width spaces in the filing text.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>782 chunks for PAG with idempotent re-runs; clean fact series (the COVID dip and dividend suspension visible in real data); two supervised crews, five agents, every CrewAI communication mechanism wired.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>All three bugs produced plausible-looking wrong output. They were caught only because every layer was exercised against real filings the moment it was written.</span></div></div></section><section class="phase"><h2>9 · The stub pivot</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Don't pull anything from the LLM yet — stub it, so the pipeline is testable. I'll run it against the live model later.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Built a StubLLM on CrewAI's BaseLLM: router prompts get keyword classification, everything else gets a ReAct "Final Answer" with a citation so the guardrail passes. Flip it on with LLM_STUB=1. It earned its keep immediately — it caught three CrewAI integration bugs: BaseLLM is a pydantic model that rejects subclasses without a model value; the guardrail validator rejects the modern tuple[bool, Any] annotation; and my stub router was keyword-matching the prompt's own instructions and always returning "hybrid."</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>The full pipeline — flow, routing, both crews, the and_() join, guardrails, synthesis — runs offline at zero cost.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>Sam's cost instinct produced the project's best testing tool. Every seam except the live provider is proven before a single paid token is spent.</span></div></div></section><section class="phase"><h2>10 · Frontend — email login, JWT, multi-session chat</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">Build the front end to chat with these APIs. The first screen takes an email and issues a JWT; after that I can chat with the backend across multiple sessions. Keep the email in .env — I might change or remove it later.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Built FastAPI on 127.0.0.1 with CORS locked to the Angular origin, and the same 401 for a wrong email and a malformed login so nothing leaks — plus an Angular 22 app: login, an auth interceptor, a route guard, a sessions sidebar, a chat panel. To be honest about it: email-only login is identification, not authentication — I've left the argon2 password hook in config for when you want it. Verified the whole journey in the browser, including the failure path.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>A working chat app: email → JWT (8h TTL) → sessions bound to a company resolved via EDGAR → questions routed through the agent Flow → answers persisted in SQLite.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>The API suite ran before the UI existed, and the UI was verified by driving a real browser — both halves proven independently, then together.</span></div></div></section><section class="phase"><h2>11 · Preemptive briefings and the specialist desk</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">When a session of the first type opens, the backend should proactively show all the ratios, grouped by category, so I can learn by chatting about them. The second type should open with the DCF valuation. And on the backend, build specialist agents — a ratio agent, a DCF agent, a macro agent — with a supervisor that rewrites each query and routes it to the right one.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">That framing forced the real engines into existence. ratios.py — five categories, balance-sheet averaging enforced, missing inputs reported as "not disclosed," never guessed. dcf.py — the sensitivity grid is the primary output, because a single DCF number is false precision; assumptions come from history and are disclosed, and WACC is labeled an assumption since EDGAR can't supply it. Sessions became typed and open with a deterministic briefing computed before the first message. And I rebuilt the analyst crew to your exact shape: a tool-less Chief Analyst who rewrites each query into precise briefs for the Ratio, DCF, and Macro specialists — with the macro agent honestly limited to what management says in its own filings, since there's no external econ feed.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>PAG ratios verified (dividend payout of FCF climbing 14% → 53% while inventory days worsen 53 → 65 — real teaching material); the DCF grid $115–$294/share, central $169. A shared-dict mutation bug in the ratio engine was caught en route, and the line items moved to a single source of truth.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>"Learn by chatting" put the deterministic engines — the project's actual core — in the front door, with agents as the explanation layer they were always meant to be.</span></div></div></section><section class="phase"><h2>12 · Visual UI, then tables by year</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">The UI is too text-oriented.</div></div><div class="turn sam"><div class="who">Sam</div><div class="bubble">Show the ratios as a table, broken out by year.</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Swapped the monospace text for structure. The backend now attaches a JSON payload to each briefing (the text stays as a fallback and as what the agents read), and Angular renders it: ratio tables with one column per fiscal year, the formula under each name, a trend sparkline per row, the latest year highlighted; the DCF as stat tiles with a hero per-share value plus a sequential heatmap with the central cell ringed. Colors follow the dataviz method — a single-hue ramp for magnitude, no legend on single-series sparklines, and deltas in neutral ink because a rising debt/equity isn't "green = good."</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>Both briefing types verified visually in the browser; old text sessions still render via the fallback.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>The payload/text dual format means the UI and the agents read the same computed numbers from one source — the visual layer added zero new places for figures to diverge.</span></div></div></section><section class="phase"><h2>13 · Follow-on — async chat, drill-down, scenarios</h2><div class="thread"><div class="turn sam"><div class="who">Sam</div><div class="bubble">(picking this up in a new session, working from the memory notes)</div></div><div class="turn claude"><div class="who">Claude</div><div class="bubble">Knocked out the known next step from DESIGN §3.4: posting a message now returns 202 with a job id, a JobManager runs the Flow on a thread, and the UI consumes an SSE progress stream over fetch + ReadableStream so the JWT stays in the header. Ratio briefings gained per-year operand drill-down — click a ratio and see "current assets $6.19B / current liabilities $6.28B = 0.99" — deterministic per-category summaries, and a segment-count note. The DCF gained bear / base / bull scenarios that flex growth and margin around the history-derived base.</div></div></div><div class="footer"><div class="fx outcome"><span class="fx-label">Outcome</span><span>Chat survives multi-minute real-LLM runs without browser timeouts; every displayed ratio can show the exact figures behind it.</span></div><div class="fx why"><span class="fx-label">Why it mattered</span><span>The operand drill-down completes the provenance chain the design promised from day one: every number on screen is traceable to the tagged facts that produced it.</span></div></div></section><section class="closing"><h2>The rhythm that never changed</h2><p> Sam directed in outcome language — "the app should…", "act as…", "the UI is too text-oriented" — and cut scope in single decisive sentences whenever something felt too technical or beyond the five-year horizon (the frames peer comparison, the 17-year history). Claude's recurring move was to verify against the live system before designing: the EDGAR probes found concept drift, restatement triplication, the missing segment axis, and the fy/fp trap before any code depended on them; the CrewAI probes found the Python ceiling, the missing anthropic extra, and the retired default model. Nearly every correctness insight came from probing real data or running real code — not from reasoning in the abstract — and nearly every scope boundary came from Sam. </p></section><p class="ref"> Transcribed and lightly rewritten from the project's design_conversation_journal.json; presentation modeled on the resume-classifier-ui design-journey page. </p></article></div><div class="panel" id="panel-chat-screen" style="display:none"><div class="chat-shell"><header>PAG &middot; DCF &amp; Ratios</header><div class="messages"><div class="msg"><div class="bubble briefing"><span class="route">briefing</span><div class="briefing-ratios"><div class="head"><strong>PAG</strong> ratio overview · FY2021–2025 · from SEC XBRL filings </div><div class="segnote"><span class="seg-badge">4 segments</span> These are <strong>company-wide</strong> figures. The SEC facts feed reports consolidated totals only — no per-segment breakdown — so a business-line split can't be computed here. Segment revenue &amp; income live in the 10-K segment footnote; ask the chat about a specific segment. </div><section><h3>liquidity</h3><p class="summary">Current ratio 0.99 (roughly flat); Quick ratio 0.22 (roughly flat); Cash ratio 0.01 (falling).</p><div class="tablewrap"><table><thead><tr><th class="name-col">Ratio</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num latest">FY2025</th><th class="trend">Trend</th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Current ratio">▸</button><span class="name-text"><span class="name">Current ratio</span><span class="formula">current assets / current liabilities</span></span></th><td class="num"> 0.95 </td><td class="num"> 0.99 </td><td class="num"> 1 </td><td class="num"> 0.92 </td><td class="num latest"> 0.99 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,13.600000000000012 23,6.635294117647062 42,4 61,20 80,7.388235294117651"></polyline><circle r="2.5" cx="80" cy="7.388235294117651"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Quick ratio">▸</button><span class="name-text"><span class="name">Quick ratio</span><span class="formula">(current assets − inventory) / current liabilities</span></span></th><td class="num"> 0.22 </td><td class="num"> 0.25 </td><td class="num"> 0.25 </td><td class="num"> 0.2 </td><td class="num latest"> 0.22 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,13.142857142857144 23,4 42,4 61,20 80,13.904761904761907"></polyline><circle r="2.5" cx="80" cy="13.904761904761907"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Cash ratio">▸</button><span class="name-text"><span class="name">Cash ratio</span><span class="formula">cash / current liabilities</span></span></th><td class="num"> 0.02 </td><td class="num"> 0.02 </td><td class="num"> 0.02 </td><td class="num"> 0.01 </td><td class="num latest"> 0.01 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,4 23,5.142857142857144 42,11.999999999999998 61,16.571428571428573 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr></tbody></table></div></section><section><h3>leverage</h3><p class="summary">Debt / equity 0.39 (rising); Debt / assets 0.12 (rising); Interest coverage not disclosed.</p><div class="tablewrap"><table><thead><tr><th class="name-col">Ratio</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num latest">FY2025</th><th class="trend">Trend</th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Debt / equity">▸</button><span class="name-text"><span class="name">Debt / equity</span><span class="formula">total debt / shareholders' equity</span></span></th><td class="num"> 0.36 </td><td class="num"> 0.37 </td><td class="num"> 0.33 </td><td class="num"> 0.34 </td><td class="num latest"> 0.39 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,11.864406779661024 23,8.338983050847462 42,20 61,16.474576271186436 80,4"></polyline><circle r="2.5" cx="80" cy="4"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Debt / assets">▸</button><span class="name-text"><span class="name">Debt / assets</span><span class="formula">total debt / total assets</span></span></th><td class="num"> 0.11 </td><td class="num"> 0.12 </td><td class="num"> 0.1 </td><td class="num"> 0.11 </td><td class="num latest"> 0.12 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,15.789473684210524 23,10.73684210526315 42,20 61,16.631578947368418 80,4"></polyline><circle r="2.5" cx="80" cy="4"></circle></svg></td></tr><tr class="na"><th class="name-col"><button class="disclose hidden" aria-expanded="false" aria-label="Show the numbers behind Interest coverage">▸</button><span class="name-text"><span class="name">Interest coverage</span><span class="formula">operating income / interest expense</span></span></th><td class="navail" colspan="6"> not disclosed (missing: interest_expense) </td></tr></tbody></table></div></section><section><h3>efficiency</h3><p class="summary">Inventory turnover 5.58 (falling); Days inventory 65.37 (rising); Asset turnover 1.83 (roughly flat); Receivables days 12.09 (rising).</p><div class="tablewrap"><table><thead><tr><th class="name-col">Ratio</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num latest">FY2025</th><th class="trend">Trend</th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Inventory turnover">▸</button><span class="name-text"><span class="name">Inventory turnover</span><span class="formula">COGS / average inventory</span></span></th><td class="num"> 6.44 </td><td class="num"> 6.92 </td><td class="num"> 6.61 </td><td class="num"> 5.92 </td><td class="num latest"> 5.58 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,9.735623599701267 23,4 42,7.775952203136669 61,15.985063480209117 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Days inventory">▸</button><span class="name-text"><span class="name">Days inventory</span><span class="formula">365 × average inventory / COGS</span></span></th><td class="num"> 56.66 </td><td class="num"> 52.73 </td><td class="num"> 55.26 </td><td class="num"> 61.66 </td><td class="num latest"> 65.37 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,15.030600142326238 23,20 42,16.800506048865337 61,8.693603226061509 80,4"></polyline><circle r="2.5" cx="80" cy="4"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Asset turnover">▸</button><span class="name-text"><span class="name">Asset turnover</span><span class="formula">revenue / average total assets</span></span></th><td class="num"> 1.91 </td><td class="num"> 2.02 </td><td class="num"> 2.08 </td><td class="num"> 1.94 </td><td class="num latest"> 1.83 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,14.688524590163937 23,7.868852459016404 42,4 61,12.721311475409838 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Receivables days">▸</button><span class="name-text"><span class="name">Receivables days</span><span class="formula">365 × average receivables / revenue</span></span></th><td class="num"> 11 </td><td class="num"> 10.77 </td><td class="num"> 11.93 </td><td class="num"> 12.32 </td><td class="num latest"> 12.09 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,17.5471456061578 23,20 42,8.023091725465038 61,4 80,6.3810134701731815"></polyline><circle r="2.5" cx="80" cy="6.3810134701731815"></circle></svg></td></tr></tbody></table></div></section><section><h3>profitability</h3><p class="summary">Gross margin 0.16 (roughly flat); Operating margin 0.04 (falling); Net margin 0.03 (falling); Return on equity 0.17 (falling); Return on assets 0.05 (falling).</p><div class="tablewrap"><table><thead><tr><th class="name-col">Ratio</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num latest">FY2025</th><th class="trend">Trend</th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Gross margin">▸</button><span class="name-text"><span class="name">Gross margin</span><span class="formula">gross profit / revenue</span></span></th><td class="num"> 0.17 </td><td class="num"> 0.17 </td><td class="num"> 0.17 </td><td class="num"> 0.16 </td><td class="num latest"> 0.16 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,4 23,4 42,16.79999999999999 61,20 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Operating margin">▸</button><span class="name-text"><span class="name">Operating margin</span><span class="formula">operating income / revenue</span></span></th><td class="num"> 0.05 </td><td class="num"> 0.05 </td><td class="num"> 0.05 </td><td class="num"> 0.04 </td><td class="num latest"> 0.04 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,4 23,4 42,12.615384615384617 61,16.307692307692314 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Net margin">▸</button><span class="name-text"><span class="name">Net margin</span><span class="formula">net income / revenue</span></span></th><td class="num"> 0.05 </td><td class="num"> 0.05 </td><td class="num"> 0.04 </td><td class="num"> 0.03 </td><td class="num latest"> 0.03 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,7.047619047619051 23,4 42,14.666666666666671 61,19.23809523809524 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Return on equity">▸</button><span class="name-text"><span class="name">Return on equity</span><span class="formula">net income / average equity</span></span></th><td class="num"> 0.32 </td><td class="num"> 0.33 </td><td class="num"> 0.24 </td><td class="num"> 0.19 </td><td class="num latest"> 0.17 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,4.717948717948719 23,4 42,13.025641025641029 61,18.25641025641026 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Return on assets">▸</button><span class="name-text"><span class="name">Return on assets</span><span class="formula">net income / average assets</span></span></th><td class="num"> 0.09 </td><td class="num"> 0.1 </td><td class="num"> 0.07 </td><td class="num"> 0.06 </td><td class="num latest"> 0.05 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,7.826086956521742 23,4 42,13.043478260869566 61,18.26086956521739 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr></tbody></table></div></section><section><h3>capital allocation</h3><p class="summary">Free cash flow $650M (falling); Dividend payout of FCF 0.53 (rising); Shareholder return of OCF 0.52 (rising); Reinvestment of OCF 0.33 (rising).</p><div class="tablewrap"><table><thead><tr><th class="name-col">Ratio</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num latest">FY2025</th><th class="trend">Trend</th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Free cash flow ($)">▸</button><span class="name-text"><span class="name">Free cash flow ($)</span><span class="formula">operating cash flow − capex</span></span></th><td class="num"> $1.04B </td><td class="num"> $1.18B </td><td class="num"> $759.2M </td><td class="num"> $852.8M </td><td class="num latest"> $650.5M </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,8.057794676806084 23,4 42,16.693536121673002 61,13.84638783269962 80,20"></polyline><circle r="2.5" cx="80" cy="20"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Dividend payout of FCF">▸</button><span class="name-text"><span class="name">Dividend payout of FCF</span><span class="formula">dividends / free cash flow</span></span></th><td class="num"> 0.14 </td><td class="num"> 0.13 </td><td class="num"> 0.25 </td><td class="num"> 0.32 </td><td class="num latest"> 0.53 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,19.758793969849247 23,20 42,15.256281407035177 61,12.321608040201006 80,4"></polyline><circle r="2.5" cx="80" cy="4"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Shareholder return of OCF">▸</button><span class="name-text"><span class="name">Shareholder return of OCF</span><span class="formula">(dividends + buybacks) / operating cash flow</span></span></th><td class="num"> 0.33 </td><td class="num"> 0.7 </td><td class="num"> 0.48 </td><td class="num"> 0.27 </td><td class="num latest"> 0.52 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,17.91627906976744 23,4 42,12.29767441860465 61,20 80,10.883720930232556"></polyline><circle r="2.5" cx="80" cy="10.883720930232556"></circle></svg></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show the numbers behind Reinvestment of OCF">▸</button><span class="name-text"><span class="name">Reinvestment of OCF</span><span class="formula">capex / operating cash flow</span></span></th><td class="num"> 0.19 </td><td class="num"> 0.19 </td><td class="num"> 0.34 </td><td class="num"> 0.31 </td><td class="num latest"> 0.33 </td><td class="trend"><svg preserveAspectRatio="none" aria-hidden="true" class="spark" viewBox="0 0 84 24"><polyline points="4,20 23,19.88888888888889 42,4 61,7.333333333333336 80,4.444444444444445"></polyline><circle r="2.5" cx="80" cy="4.444444444444445"></circle></svg></td></tr></tbody></table></div></section><section class="dcf-section"><h3 class="dcf-h">DCF valuation</h3><div class="briefing-dcf"><div class="head"><strong>PAG</strong> DCF valuation · history FY2021–2025 </div><p class="summary">Base case $169.04/sh on 5.6% revenue growth and a 2.7% FCF margin. Across bear-to-bull projections the range is $118.66/sh to $229.63/sh, holding WACC at 10% and terminal growth at 2.5% (the grid below flexes those two instead).</p><div class="tiles"><div class="tile hero"><div class="k">Central value / share</div><div class="v">$169.04</div><div class="s">WACC 10% · growth 2.5%</div></div><div class="tile"><div class="k">Enterprise value</div><div class="v">$13.3B</div></div><div class="tile"><div class="k">Net debt</div><div class="v">$2.1B</div></div><div class="tile"><div class="k">Equity value</div><div class="v">$11.2B</div></div></div><h3>Projections — three cases, each projected FY2026–FY2030</h3><div class="gridwrap"><table class="proj"><thead><tr><th class="name-col">Scenario</th><th class="num">FY2026E</th><th class="num">FY2027E</th><th class="num">FY2028E</th><th class="num">FY2029E</th><th class="num">FY2030E</th><th class="num val">Value / share</th><th class="trend"></th></tr></thead><tbody><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show workings for the Bear case">▸</button><span class="name-text"><span class="sname sc-bear">Bear</span><span class="sassump">growth 2.6% · margin 2.3%</span></span></th><td class="num">$744M</td><td class="num">$763M</td><td class="num">$783M</td><td class="num">$804M</td><td class="num">$825M</td><td class="num val">$118.66</td><td class="trend"></td></tr><tr class="base"><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show workings for the Base case">▸</button><span class="name-text"><span class="sname sc-base">Base</span><span class="sassump">growth 5.6% · margin 2.7%</span></span></th><td class="num">$900M</td><td class="num">$951M</td><td class="num">$1.0B</td><td class="num">$1.1B</td><td class="num">$1.1B</td><td class="num val">$169.04</td><td class="trend"></td></tr><tr><th class="name-col"><button class="disclose" aria-expanded="false" aria-label="Show workings for the Bull case">▸</button><span class="name-text"><span class="sname sc-bull">Bull</span><span class="sassump">growth 8.6% · margin 3.1%</span></span></th><td class="num">$1.1B</td><td class="num">$1.2B</td><td class="num">$1.3B</td><td class="num">$1.4B</td><td class="num">$1.5B</td><td class="num val">$229.63</td><td class="trend"></td></tr></tbody></table></div><h3>Sensitivity — the honest answer is this range</h3><div class="gridwrap"><table><thead><tr><th class="corner">WACC \ growth</th><th>1.5%</th><th>2.0%</th><th>2.5%</th><th>3.0%</th><th>3.5%</th></tr></thead><tbody><tr><th>8%</th><td class="s4" title="WACC 8%, growth 1.5%: $208.46"> 208.46 </td><td class="s5" title="WACC 8%, growth 2.0%: $224.41"> 224.41 </td><td class="s6" title="WACC 8%, growth 2.5%: $243.27"> 243.27 </td><td class="s6" title="WACC 8%, growth 3.0%: $265.89"> 265.89 </td><td class="s7" title="WACC 8%, growth 3.5%: $293.55"> 293.55 </td></tr><tr><th>9%</th><td class="s3" title="WACC 9%, growth 1.5%: $175.83"> 175.83 </td><td class="s3" title="WACC 9%, growth 2.0%: $187.25"> 187.25 </td><td class="s4" title="WACC 9%, growth 2.5%: $200.43"> 200.43 </td><td class="s4" title="WACC 9%, growth 3.0%: $215.81"> 215.81 </td><td class="s5" title="WACC 9%, growth 3.5%: $233.98"> 233.98 </td></tr><tr><th>10%</th><td class="s2" title="WACC 10%, growth 1.5%: $150.9"> 150.9 </td><td class="s2" title="WACC 10%, growth 2.0%: $159.4"> 159.4 </td><td class="s3 central" title="WACC 10%, growth 2.5%: $169.04"> 169.04 </td><td class="s3" title="WACC 10%, growth 3.0%: $180.05"> 180.05 </td><td class="s4" title="WACC 10%, growth 3.5%: $192.76"> 192.76 </td></tr><tr><th>11%</th><td class="s1" title="WACC 11%, growth 1.5%: $131.23"> 131.23 </td><td class="s1" title="WACC 11%, growth 2.0%: $137.75"> 137.75 </td><td class="s2" title="WACC 11%, growth 2.5%: $145.04"> 145.04 </td><td class="s2" title="WACC 11%, growth 3.0%: $153.24"> 153.24 </td><td class="s2" title="WACC 11%, growth 3.5%: $162.54"> 162.54 </td></tr><tr><th>12%</th><td class="s1" title="WACC 12%, growth 1.5%: $115.32"> 115.32 </td><td class="s1" title="WACC 12%, growth 2.0%: $120.45"> 120.45 </td><td class="s1" title="WACC 12%, growth 2.5%: $126.11"> 126.11 </td><td class="s1" title="WACC 12%, growth 3.0%: $132.4"> 132.4 </td><td class="s1" title="WACC 12%, growth 3.5%: $139.43"> 139.43 </td></tr></tbody></table></div><h3>Assumptions (derived from filings)</h3><dl><dt>Revenue growth</dt><dd>5.6%</dd><dt>FCF margin</dt><dd>2.7% — median of (OCF − capex) / revenue</dd><dt>Latest revenue</dt><dd>$31.8B</dd></dl><p class="note">WACC is an assumption (default 10%), not derived from filings — beta and the equity risk premium are market data EDGAR does not carry.</p></div></section><p class="foot"> Ask about any ratio — why it moved, how it's computed, or what the filings say behind it. Click ▸ to see the figures behind a ratio. </p></div></div></div><div class="msg user"><div class="bubble"><div class="content">What is the current ratio trend and what is driving it?</div></div></div><div class="msg"><div class="bubble"><span class="route">error</span><div class="content">Analysis failed: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'API key is invalid.'}, 'request_id': None}</div></div></div><div class="msg user"><div class="bubble"><div class="content">What is the current ratio trend?</div></div></div><div class="msg"><div class="bubble"><span class="route">error</span><div class="content">Analysis failed: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'API key is invalid.'}, 'request_id': None}</div></div></div><div class="msg user"><div class="bubble"><div class="content">What is the current ratio trend?</div></div></div><div class="msg"><div class="bubble"><span class="route">hybrid</span><div class="content">Final Answer: [STUB — no LLM was called] This is a canned response proving the agent pipeline end-to-end: routing, delegation, task context, and guardrails all executed. Replace by unsetting LLM_STUB and providing ANTHROPIC_API_KEY. Reference for guardrail check: 10-K filed 2026-02-27 (accn 0001628280-26-012830).</div></div></div><div class="msg user"><div class="bubble"><div class="content">Why is the debt to equity ratio rising?</div></div></div><div class="msg"><div class="bubble"><span class="route">hybrid</span><div class="content">Final Answer: [STUB — no LLM was called] This is a canned response proving the agent pipeline end-to-end: routing, delegation, task context, and guardrails all executed. Replace by unsetting LLM_STUB and providing ANTHROPIC_API_KEY. Reference for guardrail check: 10-K filed 2026-02-27 (accn 0001628280-26-012830).</div></div></div></div></div></div>
+    </div>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.tabbtn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tabbtn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p) { p.style.display = 'none'; });
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).style.display = 'block';
+  });
+});
+</script>
+</body>
+</html>
